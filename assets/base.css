@@ -1,0 +1,29 @@
+@font-face{font-family:Zarid;src:url(zarid-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Zarid;src:url(zarid-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Zarid;src:url(zarid-900.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Manchette;src:url(manchette-900.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{
+  --navy:#00253e;--green:#006452;--teal:#00827a;--bluegrey:#6f92b4;--sand:#aa7f67;--grey:#868c8e;--cloud:#f0eee9;
+  --mint:#c2f2e4;--mist:#afc5d3;--blush:#ede4df;
+  --ink:#00253e;--mute:#5a6b78;--line:rgba(0,37,62,.12);--glass:rgba(255,255,255,.72);
+  --l1:#2a6bb5;--l2:#2e9a5e;--l3:#f2b33d;--l4:#e8853d;--l5:#d9443f;--l6:#8b1e1e;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cloud);color:var(--ink);font:400 16px/1.7 Zarid,Tahoma,sans-serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:-20vh -20vw;z-index:-1;pointer-events:none;
+  background:radial-gradient(40vw 40vw at 85% 10%,var(--mint),transparent 60%),radial-gradient(45vw 45vw at 5% 35%,var(--mist),transparent 60%),radial-gradient(40vw 40vw at 70% 95%,var(--blush),transparent 60%);
+  filter:blur(40px);opacity:.85}
+h1,h2,h3{margin:0;line-height:1.25;font-weight:900}
+.display{font-family:Manchette,Zarid,Tahoma,sans-serif;font-weight:900}
+button,input,select,textarea{font:inherit;color:inherit}
+.glass{background:var(--glass);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.85);border-radius:20px;box-shadow:0 10px 30px -18px rgba(0,37,62,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:14px;border:0;background:var(--navy);color:#fff;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{background:#013a5f}.btn:active{transform:scale(.98)}
+.btn.alt{background:rgba(0,37,62,.07);color:var(--navy)}.btn.alt:hover{background:rgba(0,37,62,.12)}
+.btn.teal{background:var(--teal)}.btn.teal:hover{background:#006c65}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
