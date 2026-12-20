@@ -141,9 +141,8 @@ table.heat{border-collapse:separate;border-spacing:4px;width:100%;font-size:14px
 
 <section id="login">
   <form id="lf" class="glass">
-    <img src="assets/logo.webp" alt="وزارة الإسكان والتخطيط العمراني">
     <h1 class="display">لوحة نتائج الاستبانة</h1>
-    <p>فريق الإجادة المؤسسية</p>
+    <p>للمخوّلين فقط</p>
     <input id="pw" type="password" autocomplete="current-password" placeholder="رمز الدخول" aria-label="رمز الدخول">
     <button class="btn" type="submit">دخول</button>
     <p id="lerr" role="alert"></p>
@@ -152,9 +151,9 @@ table.heat{border-collapse:separate;border-spacing:4px;width:100%;font-size:14px
 
 <div id="app" hidden>
   <header class="hdr"><div class="wrap">
-    <img src="assets/logo.webp" alt="وزارة الإسكان والتخطيط العمراني">
+    <b style="font-size:17px">لوحة النتائج</b>
     <div class="sp"></div>
-    <select id="scope" aria-label="نطاق العرض"><option value="">الوزارة كاملة</option></select>
+    <select id="scope" aria-label="نطاق العرض"><option value="">جميع التقسيمات</option></select>
     <span class="pill" id="status">—</span>
     <button class="btn alt" id="bRef" type="button">تحديث</button>
     <button class="btn alt" id="bCsv" type="button">تصدير النتائج</button>
@@ -164,9 +163,8 @@ table.heat{border-collapse:separate;border-spacing:4px;width:100%;font-size:14px
 
   <main class="wrap">
     <section class="headline glass fade">
-      <div><small>فريق الإجادة المؤسسية · دائرة المتابعة والتقييم</small><h1 class="display">مؤشرات الانتماء المؤسسي 2026</h1>
-      <div class="meta2"><span>النطاق: <b id="hScope">الوزارة كاملة</b></span><span>عدد الردود: <b id="hN">—</b></span><span>آخر تحديث: <b id="hT">—</b></span></div></div>
-      <img src="assets/ejada.webp" alt="إجادة">
+      <div><small>استبانة بيئة العمل</small><h1 class="display">مؤشرات الانتماء المؤسسي 2026</h1>
+      <div class="meta2"><span>النطاق: <b id="hScope">جميع التقسيمات</b></span><span>عدد الردود: <b id="hN">—</b></span><span>آخر تحديث: <b id="hT">—</b></span></div></div>
     </section>
 
     <div class="kpis" id="kpis"></div>
@@ -187,11 +185,11 @@ table.heat{border-collapse:separate;border-spacing:4px;width:100%;font-size:14px
       <div class="card glass"><div class="dv-legend"><span style="--c:#b8322e">غير موافق بشدة</span><span style="--c:#e8853d">غير موافق</span><span style="--c:#c9cfd3">محايد</span><span style="--c:#5fb3ab">موافق</span><span style="--c:#006452">موافق بشدة</span></div><div id="dv"></div></div></section>
 
     <section class="sec grid2">
-      <div class="card glass"><h2 style="font-size:20px">مؤشر الانتماء المؤسسي eNPS</h2><p class="sub" style="color:var(--mute);font-size:14px;margin:2px 0 8px">من ينصح بالوزارة (9–10) ناقص من لا ينصح (0–6)</p><div id="enps"></div></div>
+      <div class="card glass"><h2 style="font-size:20px">مؤشر الانتماء المؤسسي eNPS</h2><p class="sub" style="color:var(--mute);font-size:14px;margin:2px 0 8px">من ينصح بجهة العمل (9–10) ناقص من لا ينصح (0–6)</p><div id="enps"></div></div>
       <div class="card glass"><h2 style="font-size:20px">الردود اليومية</h2><div id="trend"></div></div>
     </section>
 
-    <p class="foot">تتحدث اللوحة تلقائيًا كل 30 ثانية · لا تُحفظ أي بيانات تعريفية للمشاركين · وزارة الإسكان والتخطيط العمراني — دائرة المتابعة والتقييم</p>
+    <p class="foot">تتحدث اللوحة تلقائيًا كل 30 ثانية · لا تُحفظ أي بيانات تعريفية للمشاركين</p>
   </main>
 </div>
 <div id="toast" role="status"></div>
@@ -246,9 +244,9 @@ function track(v,c){if(v==null)return `<div class="track"></div>`;const w=Math.a
 function render(){
   const ok=D.scope_n>0,dirs=D.directorates||[],inds=D.indicators||[];
   const sel=$("scope"),cv=sel.value;
-  if(sel.options.length<=1)sel.innerHTML=`<option value="">الوزارة كاملة</option>`+dirs.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("");
+  if(sel.options.length<=1)sel.innerHTML=`<option value="">جميع التقسيمات</option>`+dirs.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("");
   sel.value=cv;
-  const scopeName=cv?dirs.find(d=>String(d.id)===cv)?.name:"الوزارة كاملة";
+  const scopeName=cv?dirs.find(d=>String(d.id)===cv)?.name:"جميع التقسيمات";
   $("hScope").textContent=scopeName;$("hN").innerHTML=N(D.scope_n);
   $("hT").innerHTML=N(new Date(D.generated_at).toLocaleString("en-GB",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}));
   const st=$("status");st.textContent=D.open?"تستقبل الردود":"مغلقة";st.style.setProperty("--c",D.open?"#2e9a5e":"#d9443f");

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة الاستبانة | فريق الإجادة المؤسسية</title>
+<title>إدارة الاستبانة</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="assets/base.css">
 <style>
@@ -142,9 +142,8 @@ table.heat{border-collapse:separate;border-spacing:4px;width:100%;font-size:14px
 
 <section id="login">
   <form id="lf" class="glass">
-    <img src="assets/logo.webp" alt="وزارة الإسكان والتخطيط العمراني">
     <h1 class="display">إدارة الاستبانة</h1>
-    <p>فريق الإجادة المؤسسية</p>
+    <p>للمخوّلين فقط</p>
     <input id="pw" type="password" autocomplete="current-password" placeholder="رمز الدخول" aria-label="رمز الدخول">
     <button class="btn" type="submit">دخول</button>
     <p id="lerr" role="alert"></p>
@@ -153,15 +152,15 @@ table.heat{border-collapse:separate;border-spacing:4px;width:100%;font-size:14px
 
 <div id="app" hidden>
   <header class="hdr"><div class="wrap">
-    <img src="assets/logo.webp" alt="وزارة الإسكان والتخطيط العمراني">
+    <b style="font-size:17px">إدارة الاستبانة</b>
     <div class="sp"></div>
     <span class="pill" id="status">—</span>
     <a class="btn alt" href="dashboard.html">لوحة النتائج</a>
     <button class="btn alt" id="bOut" type="button">خروج</button>
   </div></header>
   <main class="wrap admin">
-    <section class="headline glass fade"><div><small>فريق الإجادة المؤسسية</small><h1 class="display">إدارة الاستبانة</h1>
-      <div class="meta2"><span>الردود: <b id="aN">—</b></span><span>الروابط الفردية: <b id="aT">—</b></span></div></div><img src="assets/ejada.webp" alt="إجادة"></section>
+    <section class="headline glass fade"><div><small>استبانة بيئة العمل 2026</small><h1 class="display">إدارة الاستبانة</h1>
+      <div class="meta2"><span>الردود: <b id="aN">—</b></span><span>الروابط الفردية: <b id="aT">—</b></span></div></div></section>
 
     <section class="sec grid2">
       <div class="card glass">
@@ -194,7 +193,6 @@ table.heat{border-collapse:separate;border-spacing:4px;width:100%;font-size:14px
       <div class="row"><button class="btn alt" id="bCopyT" type="button">نسخ الروابط</button><button class="btn alt" id="bDlT" type="button">تنزيل Excel (CSV)</button><button class="btn alt" id="bUnused" type="button">عرض غير المستخدمة</button></div>
       <p class="hint" id="tStat"></p>
     </section>
-    <p class="foot">وزارة الإسكان والتخطيط العمراني — دائرة المتابعة والتقييم</p>
   </main>
 </div>
 <div id="toast" role="status"></div>
@@ -237,7 +235,7 @@ function render(){
   $("tokBox").style.opacity=mode==="token"?1:.55;
   $("shareHint").textContent=mode==="token"?"في وضع الروابط الفردية: استبدل الرابط في الرسالة برابط كل موظف من القسم ٤.":"انسخ الرسالة وأرسلها في البريد أو القروبات. الرابط العام مضمّن فيها.";
   const tk=D.tokens||{issued:0,used:0};$("aN").innerHTML=N(D.total);$("aT").innerHTML=`${N(tk.used)} مستخدم من ${N(tk.issued)}`;
-  if(!$("msgTxt").value)$("msgTxt").value=`زملائي الأعزاء،\nيدعوكم فريق الإجادة المؤسسية في وزارة الإسكان والتخطيط العمراني للمشاركة في استبانة بيئة العمل 2026.\nالاستبانة لا تطلب الاسم أو أي بيانات تعريفية، وتستغرق نحو 5 دقائق:\n${SURVEY}\nشاكرين لكم مشاركتكم.`;
+  if(!$("msgTxt").value)$("msgTxt").value=`زملائي الأعزاء،\nندعوكم للمشاركة في استبانة بيئة العمل 2026.\nالاستبانة لا تطلب الاسم أو أي بيانات تعريفية، وتستغرق نحو 5 دقائق:\n${SURVEY}\nشاكرين لكم مشاركتكم.`;
   $("bWa").href="https://wa.me/?text="+encodeURIComponent($("msgTxt").value);
 }
 // admin

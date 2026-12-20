@@ -3,23 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>استبانة بيئة العمل 2026 | وزارة الإسكان والتخطيط العمراني</title>
+<title>استبانة بيئة العمل 2026</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="استبانة بيئة العمل لموظفي وزارة الإسكان والتخطيط العمراني — فريق الإجادة المؤسسية">
-<meta property="og:title" content="استبانة بيئة العمل 2026">
-<meta property="og:description" content="رأيك يصنع بيئة عمل أفضل. 5 دقائق، دون أي بيانات تعريفية.">
+<meta name="description" content="استبانة بيئة العمل 2026">
 <link rel="preload" href="assets/zarid-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/base.css">
 <style>
 .wrap{max-width:820px;margin:0 auto;padding:0 18px}
-header.brand{padding:18px 0 6px}
-header.brand .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
-header.brand img{display:block;height:auto}
-.logo{width:min(250px,52vw)}
-.ejada{width:min(130px,26vw)}
 
 /* intro */
-.intro{padding:26px 0 40px}
+.intro{padding:40px 0 40px}
 .hero{padding:34px 28px;position:relative;overflow:hidden}
 .hero .kicker{display:inline-block;color:var(--teal);font-weight:600;font-size:15px;margin-bottom:8px}
 .hero h1{font-size:clamp(34px,7vw,58px);line-height:1.1}
@@ -42,7 +35,7 @@ header.brand img{display:block;height:auto}
 .meta b{color:var(--navy);font-weight:600}
 
 /* step */
-.step{padding:22px 0 30px}
+.step{padding:22px 0 40px}
 .step h2{font-size:clamp(26px,5vw,36px)}
 .step .lead{color:var(--mute);margin:4px 0 0}
 .q{padding:20px 18px 16px;margin-top:14px;transition:box-shadow .2s,border-color .2s}
@@ -85,20 +78,15 @@ select{width:100%;font-size:16px;padding:14px;border-radius:12px;border:1.5px so
 .state p{color:var(--mute);font-size:17px;max-width:46ch;margin:12px auto 0}
 .state .icon{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:var(--teal)}
 .state .icon.warn{background:var(--sand)}
-.state img.slogan{width:180px;margin-top:28px}
 .foot{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 34px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header class="brand"><div class="wrap">
-  <img class="logo" src="assets/logo.webp" alt="وزارة الإسكان والتخطيط العمراني" width="700" height="161">
-  <img class="ejada" src="assets/ejada.webp" alt="إجادة" width="420" height="122">
-</div></header>
 
 <section id="vIntro" class="intro wrap">
   <div class="hero glass">
-    <span class="kicker">فريق الإجادة المؤسسية</span>
+    <span class="kicker">استبانة بيئة العمل 2026</span>
     <h1 class="display">رأيك يصنع<br>بيئة عمل أفضل</h1>
     <p>نؤمن أن تحسين بيئة العمل يبدأ من الداخل. شاركنا رأيك الصريح في القيادة والثقافة المؤسسية والدعم بين الوحدات.</p>
     <div class="facts">
@@ -108,7 +96,7 @@ select{width:100%;font-size:16px;padding:14px;border-radius:12px;border:1.5px so
     </div>
     <ul class="promise">
       <li>لا نطلب اسمك أو بريدك أو رقمك، ولا تُربط إجابتك بالرابط المرسل لك.</li>
-      <li>النتائج تُعرض مجمّعة فقط، ولا تظهر نتائج أي مديرية يقل المشاركون فيها عن خمسة.</li>
+      <li>النتائج تُعرض مجمّعة على مستوى التقسيمات الإدارية فقط، ولا يُطّلع على الإجابات الفردية.</li>
       <li>يُحفظ تقدّمك على جهازك، فتستطيع إكمال الاستبانة لاحقًا من نفس الرابط.</li>
     </ul>
     <button class="btn start" id="bStart" type="button" disabled>جارٍ التحميل…</button>
@@ -134,11 +122,10 @@ select{width:100%;font-size:16px;padding:14px;border-radius:12px;border:1.5px so
     <div class="icon" id="sIcon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
     <h2 class="display" id="sTitle"></h2>
     <p id="sText"></p>
-    <img class="slogan" src="assets/slogan.webp" alt="نتقدّم بثقة، وبالثقة" width="360" height="166">
   </div>
 </section>
 
-<p class="foot">وزارة الإسكان والتخطيط العمراني — دائرة المتابعة والتقييم</p>
+
 
 <script>
 {
@@ -165,7 +152,7 @@ function state(kind,title,text){
 const MSG={
   closed:["الاستبانة مغلقة حاليًا","انتهت فترة استقبال الإجابات. شكرًا لاهتمامك."],
   missing:["هذا الرابط غير مكتمل","يرجى فتح الاستبانة من الرابط الخاص المرسل لك عبر البريد أو الواتساب."],
-  invalid:["الرابط غير صحيح","تأكد من نسخ الرابط كاملًا كما وصلك، أو تواصل مع فريق الإجادة المؤسسية."],
+  invalid:["الرابط غير صحيح","تأكد من نسخ الرابط كاملًا كما وصلك، أو تواصل مع الجهة التي أرسلته لك."],
   used:["سبق استخدام هذا الرابط","تم استلام إجابة من هذا الرابط مسبقًا. شكرًا لمشاركتك."]
 };
 
@@ -202,7 +189,7 @@ function show(i){
   if(!s.final)for(const q of s.qs){const nm="q"+q.id;
     h+=`<fieldset class="q glass${saved[nm]!=null?" ok":""}" id="w${nm}"><legend class="qt"><span class="qn num">${q.n}</span><span>${esc(q.text)}</span></legend>${scale(nm,5,1,LAB[q.kind],q.kind==="sat")}<p class="err">يرجى اختيار إجابة</p></fieldset>`}
   else{
-    h+=`<fieldset class="q glass${saved.nps!=null?" ok":""}" id="wnps"><legend class="qt"><span class="qn num">${s.npsN}</span><span>ما مدى احتمالية أن تنصح أحد أفراد عائلتك أو أصدقائك بالانضمام إلى الوزارة؟</span></legend>${scale("nps",11,0,null,false)}<div class="ends"><span>غير محتمل إطلاقًا</span><span>محتمل جدًا</span></div><p class="err">يرجى اختيار إجابة</p></fieldset>`;
+    h+=`<fieldset class="q glass${saved.nps!=null?" ok":""}" id="wnps"><legend class="qt"><span class="qn num">${s.npsN}</span><span>ما مدى احتمالية أن تنصح أحد أفراد عائلتك أو أصدقائك بالانضمام إلى جهة عملك؟</span></legend>${scale("nps",11,0,null,false)}<div class="ends"><span>غير محتمل إطلاقًا</span><span>محتمل جدًا</span></div><p class="err">يرجى اختيار إجابة</p></fieldset>`;
     h+=`<div class="q glass${saved.dep?" ok":""}" id="wdep"><label class="qt" for="dep"><span class="qn num">${s.depN}</span><span>التقسيم الإداري الذي تعمل فيه</span></label><select id="dep" name="dep"><option value="">اختر من القائمة</option>${s.deps.map(d=>`<option value="${d.id}"${String(saved.dep)===String(d.id)?" selected":""}>${esc(d.name)}</option>`).join("")}</select><p class="err">يرجى اختيار التقسيم الإداري</p></div>`;
   }
   $("f").innerHTML=h+"</div>";
@@ -236,7 +223,7 @@ $("bNext").onclick=async()=>{
   try{
     const r=await rpc("submit_response",{p_directorate:Number(saved.dep),p_answers:answers,p_recommend:Number(saved.nps),p_token:TOKEN||null});
     if(r.ok){try{localStorage.removeItem(SKEY);localStorage.setItem("ejada26_done_"+(TOKEN||"open"),"1")}catch(e){}
-      return state("done","شكرًا لك، وصلتنا إجاباتك","مساهمتك جزء من رحلة الوزارة نحو الإجادة المؤسسية. لم يُحفظ أي شيء يدل عليك.")}
+      return state("done","شكرًا لك، وصلتنا إجاباتك","نقدّر وقتك ورأيك الصريح. لم يُحفظ أي شيء يدل عليك.")}
     const t=await r.text();
     if(t.includes("token_used"))return state("warn",...MSG.used);
     if(t.includes("closed"))return state("warn",...MSG.closed);
