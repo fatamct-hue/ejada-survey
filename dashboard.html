@@ -33,7 +33,7 @@ main{padding:22px 0 50px}
 .headline{padding:26px 26px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
 .headline small{color:var(--teal);font-weight:600}
 .headline h1{font-size:clamp(24px,3.4vw,38px);line-height:1.25;margin-top:4px}
-.headline p{color:var(--mute);margin:8px 0 0}
+.meta2{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--mute);font-size:14.5px;margin-top:10px}.meta2 b{color:var(--ink);font-weight:600}
 .headline img{width:150px}
 @media(max-width:700px){.headline{grid-template-columns:1fr}.headline img{display:none}}
 
@@ -158,12 +158,14 @@ table.heat{border-collapse:separate;border-spacing:4px;width:100%;font-size:14px
     <span class="pill" id="status">—</span>
     <button class="btn alt" id="bRef" type="button">تحديث</button>
     <button class="btn alt" id="bCsv" type="button">تصدير النتائج</button>
+    <a class="btn alt" href="admin.html">إدارة الاستبانة</a>
     <button class="btn alt" id="bOut" type="button">خروج</button>
   </div></header>
 
   <main class="wrap">
     <section class="headline glass fade">
-      <div><small id="hScope">استبانة بيئة العمل 2026</small><h1 class="display" id="hTitle">—</h1><p id="hSub"></p></div>
+      <div><small>فريق الإجادة المؤسسية · دائرة المتابعة والتقييم</small><h1 class="display">مؤشرات الانتماء المؤسسي 2026</h1>
+      <div class="meta2"><span>النطاق: <b id="hScope">الوزارة كاملة</b></span><span>عدد الردود: <b id="hN">—</b></span><span>آخر تحديث: <b id="hT">—</b></span></div></div>
       <img src="assets/ejada.webp" alt="إجادة">
     </section>
 
@@ -189,27 +191,6 @@ table.heat{border-collapse:separate;border-spacing:4px;width:100%;font-size:14px
       <div class="card glass"><h2 style="font-size:20px">الردود اليومية</h2><div id="trend"></div></div>
     </section>
 
-    <section class="sec admin"><h2>إدارة الاستبانة</h2><p class="sub">التحكم في الوصول وإنشاء الروابط الفردية</p>
-      <div class="grid2">
-        <div class="card glass">
-          <h3 style="font-size:17px">الحالة وطريقة الوصول</h3>
-          <div class="row"><button class="btn" id="bToggle" type="button">—</button></div>
-          <div class="row"><div class="seg2" id="mode"><button type="button" data-m="token">روابط فردية لمرة واحدة</button><button type="button" data-m="open">رابط عام واحد</button></div></div>
-          <p class="hint" id="modeHint"></p>
-          <h3 style="font-size:17px;margin-top:18px">الرابط العام ورسالة النشر</h3>
-          <textarea id="msgTxt" aria-label="نص الرسالة" style="direction:rtl;text-align:right;min-height:150px"></textarea>
-          <div class="row"><button class="btn alt" id="bCopyMsg" type="button">نسخ الرسالة</button><a class="btn alt" id="bWa" target="_blank" rel="noopener">فتح في واتساب</a></div>
-        </div>
-        <div class="card glass">
-          <h3 style="font-size:17px">إنشاء روابط فردية</h3>
-          <p class="hint">كل رابط يُستخدم مرة واحدة فقط، ولا يُربط بالإجابة. وزّعها بدمج المراسلات في Outlook أو برسائل فردية.</p>
-          <div class="row"><input id="tCount" type="number" min="1" max="2000" value="50" style="width:110px" aria-label="عدد الروابط"><input id="tLabel" type="text" placeholder="وسم اختياري (مثل: الدفعة 1)" style="flex:1" aria-label="وسم الدفعة"><button class="btn teal" id="bGen" type="button">إنشاء</button></div>
-          <textarea id="tOut" readonly aria-label="الروابط" placeholder="ستظهر الروابط هنا"></textarea>
-          <div class="row"><button class="btn alt" id="bCopyT" type="button">نسخ الروابط</button><button class="btn alt" id="bDlT" type="button">تنزيل Excel (CSV)</button><button class="btn alt" id="bUnused" type="button">عرض غير المستخدمة</button></div>
-          <p class="hint" id="tStat"></p>
-        </div>
-      </div>
-    </section>
     <p class="foot">تتحدث اللوحة تلقائيًا كل 30 ثانية · لا تُحفظ أي بيانات تعريفية للمشاركين · وزارة الإسكان والتخطيط العمراني — دائرة المتابعة والتقييم</p>
   </main>
 </div>
@@ -268,18 +249,10 @@ function render(){
   if(sel.options.length<=1)sel.innerHTML=`<option value="">الوزارة كاملة</option>`+dirs.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("");
   sel.value=cv;
   const scopeName=cv?dirs.find(d=>String(d.id)===cv)?.name:"الوزارة كاملة";
-  $("hScope").textContent="استبانة بيئة العمل 2026 · "+scopeName;
+  $("hScope").textContent=scopeName;$("hN").innerHTML=N(D.scope_n);
+  $("hT").innerHTML=N(new Date(D.generated_at).toLocaleString("en-GB",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}));
   const st=$("status");st.textContent=D.open?"تستقبل الردود":"مغلقة";st.style.setProperty("--c",D.open?"#2e9a5e":"#d9443f");
-  $("bToggle").textContent=D.open?"إغلاق الاستبانة":"فتح الاستبانة";$("bToggle").className="btn "+(D.open?"alt":"teal");
-  mode=D.mode;[...$("mode").children].forEach(b=>b.classList.toggle("on",b.dataset.m===mode));
-  $("modeHint").textContent=mode==="token"?"الوضع الحالي: لا تُقبل الإجابة إلا من رابط فردي لم يُستخدم. يمنع التكرار من أي متصفح أو جهاز.":"الوضع الحالي: رابط واحد للجميع. أسهل في النشر بالمجموعات، لكن يمكن لشخص الإجابة أكثر من مرة من متصفحات مختلفة.";
-
-  // headline from the four official indicators
   const off=inds.filter(i=>!i.extra&&i.net!=null);
-  if(ok&&off.length){const s=[...off].sort((a,b)=>b.net-a.net),hi=s[0],lo=s[s.length-1];
-    $("hTitle").innerHTML=`«${esc(hi.name.replace("مؤشر ",""))}» الأعلى بصافي ${S(hi.net)}، و«${esc(lo.name.replace("مؤشر ",""))}» الأدنى بصافي ${S(lo.net)}`;
-    $("hSub").innerHTML=`بناءً على ${N(D.scope_n)} ردًا · آخر تحديث ${N(new Date(D.generated_at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}))}`;
-  }else{$("hTitle").textContent="بانتظار أول الردود";$("hSub").textContent="تظهر المؤشرات فور وصول أول رد."}
 
   // kpis
   const tk=D.tokens||{issued:0,used:0},hc=dirs.reduce((a,d)=>a+(d.headcount||0),0);
@@ -334,9 +307,6 @@ function render(){
 
   const tr=(D.trend||[]).slice(-30),tm=Math.max(1,...tr.map(x=>x.n));
   $("trend").innerHTML=tr.length?`<div class="trend">${tr.map(x=>`<div style="height:${x.n/tm*100}%" title="${esc(x.d)}"><span>${x.n}</span></div>`).join("")}</div><div class="tl"><span>${esc(tr[0].d)}</span><span>${esc(tr[tr.length-1].d)}</span></div>`:`<div class="gate">لا توجد ردود بعد</div>`;
-
-  if(!$("msgTxt").value)$("msgTxt").value=`زملائي الأعزاء،\nيدعوكم فريق الإجادة المؤسسية في وزارة الإسكان والتخطيط العمراني للمشاركة في استبانة بيئة العمل 2026.\nالاستبانة لا تطلب الاسم أو أي بيانات تعريفية، وتستغرق نحو 5 دقائق:\n${SURVEY}\nشاكرين لكم مشاركتكم.`;
-  $("bWa").href="https://wa.me/?text="+encodeURIComponent($("msgTxt").value);
 }
 
 function heat(){
@@ -353,26 +323,6 @@ function heat(){
 $("heat").addEventListener("click",e=>{const t=e.target.closest("th");if(!t)return;const k=t.dataset.k;
   sortDir=sortKey==k?-sortDir:(k==="name"?1:-1);sortKey=k;heat()});
 
-// admin
-$("bToggle").onclick=async()=>{const b=$("bToggle");
-  if(!b._armed){b._armed=1;b.textContent=D.open?"تأكيد الإغلاق؟ اضغط مرة أخرى":"تأكيد الفتح؟ اضغط مرة أخرى";setTimeout(()=>{b._armed=0;render()},4000);return}
-  b._armed=0;const r=await rpc("set_setting",{p_pass:PW,p_key:"survey_open",p_value:D.open?"false":"true"});
-  if(r.ok){toast(D.open?"تم إغلاق الاستبانة":"تم فتح الاستبانة");load()}else toast("تعذّر التنفيذ")};
-$("mode").onclick=async e=>{const b=e.target.closest("button");if(!b||b.dataset.m===mode)return;
-  const r=await rpc("set_setting",{p_pass:PW,p_key:"access_mode",p_value:b.dataset.m});
-  if(r.ok){toast("تم تغيير طريقة الوصول");load()}else toast("تعذّر التنفيذ")};
-let lastLinks=[];
-const showLinks=list=>{lastLinks=list;$("tOut").value=list.map(x=>SURVEY+"?t="+x.code).join("\n")};
-$("bGen").onclick=async()=>{const n=Number($("tCount").value);if(!(n>=1&&n<=2000))return toast("العدد من 1 إلى 2000");
-  $("bGen").disabled=true;const r=await rpc("generate_tokens",{p_pass:PW,p_count:n,p_label:$("tLabel").value||null});$("bGen").disabled=false;
-  if(!r.ok)return toast("تعذّر الإنشاء");const codes=await r.json();showLinks(codes.map(c=>({code:c,label:$("tLabel").value})));
-  $("tStat").textContent=`تم إنشاء ${codes.length} رابطًا.`;toast("تم إنشاء الروابط");load()};
-$("bUnused").onclick=async()=>{const r=await rpc("list_tokens",{p_pass:PW,p_unused_only:true});if(!r.ok)return toast("تعذّر التحميل");
-  const l=await r.json();showLinks(l);$("tStat").textContent=`${l.length} رابطًا لم يُستخدم بعد.`};
-$("bCopyT").onclick=()=>$("tOut").value?copy($("tOut").value):toast("لا توجد روابط");
-$("bDlT").onclick=()=>lastLinks.length?download("روابط-الاستبانة.csv",[["الرقم","الوسم","الرابط"],...lastLinks.map((x,i)=>[i+1,x.label||"",SURVEY+"?t="+x.code])]):toast("لا توجد روابط");
-$("bCopyMsg").onclick=()=>copy($("msgTxt").value);
-$("msgTxt").oninput=()=>$("bWa").href="https://wa.me/?text="+encodeURIComponent($("msgTxt").value);
 $("bCsv").onclick=()=>{if(!D)return;const inds=D.indicators||[];
   const rows=[["التقسيم الإداري","عدد الردود",...inds.map(i=>i.name)]];
   (D.directorates||[]).forEach(d=>rows.push([d.name,d.n,...inds.map(i=>d.ind?.[i.code]??"")]));

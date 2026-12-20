@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة الاستبانة | فريق الإجادة المؤسسية</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+.wrap{max-width:1280px;margin:0 auto;padding:0 18px}
+[hidden]{display:none!important}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+#login form{width:min(430px,100%);padding:34px 28px;text-align:center}
+#login img{width:220px;margin:0 auto 18px;display:block}
+#login h1{font-size:28px}
+#login p{color:var(--mute);margin:6px 0 20px}
+#login input{width:100%;font-size:16px;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;margin-bottom:12px;text-align:center}
+#login .btn{width:100%}
+#lerr{min-height:24px;color:var(--l5);margin:10px 0 0;font-size:14px}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:20;background:rgba(240,238,233,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-block:10px}
+.hdr img{height:42px;width:auto}
+.hdr .sp{flex:1}
+.hdr select{padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:15px;max-width:330px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:#fff;font-size:13.5px;font-weight:600;border:1px solid var(--line)}
+.pill::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,#999)}
+.hdr .btn{min-height:42px;padding:0 16px;font-size:14.5px}
+
+main{padding:22px 0 50px}
+.headline{padding:26px 26px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.headline small{color:var(--teal);font-weight:600}
+.headline h1{font-size:clamp(24px,3.4vw,38px);line-height:1.25;margin-top:4px}
+.meta2{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--mute);font-size:14.5px;margin-top:10px}.meta2 b{color:var(--ink);font-weight:600}
+.headline img{width:150px}
+@media(max-width:700px){.headline{grid-template-columns:1fr}.headline img{display:none}}
+
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis .kpi:first-child{grid-column:1/-1}}
+.kpi{padding:18px}
+.kpi>span{display:block;color:var(--mute);font-size:14px}
+.kpi b{display:block;font-size:40px;line-height:1.15;font-weight:900;margin-top:4px}
+.kpi small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.kpi .bar{height:8px;border-radius:8px;background:rgba(0,37,62,.08);overflow:hidden;margin-top:10px}
+.kpi .bar i{display:block;height:100%;border-radius:8px;background:var(--teal);transition:width 1s}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:600;color:#fff}
+
+.sec{margin-top:26px}
+.sec>h2{font-size:22px;margin-bottom:4px}
+.sec>.sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+.card{padding:20px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+
+/* axes rings */
+.axis{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;padding:18px}
+.axis svg{direction:ltr;width:120px;height:120px}
+.axis h3{font-size:20px}
+.axis .m{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:14px;margin-top:8px}
+.axis .m b{color:var(--ink)}
+
+.inds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:1100px){.inds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.inds{grid-template-columns:minmax(0,1fr)}}
+.ind{padding:18px;position:relative}
+.ind h3{font-size:16px;line-height:1.35;min-height:44px}
+.ind .v{font-size:46px;font-weight:900;line-height:1.1;margin-top:8px}
+.ind .extra{position:absolute;top:12px;left:12px;font-size:11.5px;color:var(--mute);background:rgba(0,37,62,.06);padding:2px 8px;border-radius:999px}
+.ind .m{color:var(--mute);font-size:13px;margin-top:4px}
+.track{position:relative;height:10px;border-radius:6px;background:rgba(0,37,62,.08);margin-top:12px;direction:ltr}
+.track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1.5px;background:rgba(0,37,62,.4)}
+.track i{position:absolute;top:0;height:100%;border-radius:6px;transition:all 1s}
+.small{display:inline-block;font-size:11px;color:var(--sand);border:1px solid var(--sand);border-radius:999px;padding:0 6px;margin-inline-start:6px;vertical-align:1px}
+/* scale legend */
+.levels{display:flex;height:10px;border-radius:6px;overflow:hidden;direction:ltr;margin:10px 0 4px}
+.levels i{display:block;height:100%}
+.lvl-lab{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute)}
+.lvl-lab span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);margin-inline-end:5px}
+
+/* top/bottom */
+.rank li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.rank li:last-child{border:0}
+.rank ol{list-style:none;margin:0;padding:0}
+.rank h3{font-size:16px;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.rank em{font-style:normal;font-size:12px;color:var(--mute);display:block}
+
+/* diverging */
+.dv-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute);margin-bottom:8px}
+.dv-legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-inline-end:5px;vertical-align:-1px}
+.dvh{font-size:15px;color:var(--teal);margin:18px 0 4px}
+.dvr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 62px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.dvb{position:relative;height:18px;direction:ltr}
+.dvb::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1.5px;background:rgba(0,37,62,.35)}
+.dvb .seg{position:absolute;top:0;height:100%;display:flex}
+.dvb .seg i{display:block;height:100%}
+.dvb .seg i:first-child{border-radius:5px 0 0 5px}.dvb .seg i:last-child{border-radius:0 5px 5px 0}
+.dvr b{text-align:left;font-size:16px}
+@media(max-width:640px){.dvr{grid-template-columns:minmax(0,1fr) 54px}.dvb{grid-column:1/-1;order:3}}
+
+/* heatmap */
+.scroll{overflow-x:auto}
+table.heat{border-collapse:separate;border-spacing:4px;width:100%;font-size:14px;min-width:640px}
+.heat th{font-weight:600;color:var(--mute);font-size:13px;padding:6px;cursor:pointer;white-space:nowrap;text-align:center}
+.heat th:first-child{text-align:start}
+.heat th.on{color:var(--navy)}
+.heat td{padding:10px 8px;text-align:center;border-radius:10px;font-weight:600}
+.heat td:first-child{text-align:start;font-weight:400;background:rgba(255,255,255,.6)}
+.heat td.c{color:#fff}
+.heat td.hide{background:repeating-linear-gradient(135deg,rgba(255,255,255,.7) 0 6px,rgba(0,37,62,.06) 6px 12px);color:var(--mute);font-weight:400;font-size:12.5px}
+.heat td.n{background:rgba(255,255,255,.6);font-weight:400}
+.rate{display:block;height:5px;border-radius:5px;background:rgba(0,37,62,.08);margin-top:4px;overflow:hidden}.rate i{display:block;height:100%;background:var(--teal)}
+
+/* gauge & trend */
+.gauge{direction:ltr;display:block;width:100%;max-width:340px;margin:0 auto}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;direction:ltr;margin-top:12px}
+.trend{display:flex;align-items:flex-end;gap:5px;height:170px;padding-top:22px;direction:ltr}
+.trend div{flex:1;min-width:6px;background:linear-gradient(var(--teal),var(--green));border-radius:6px 6px 2px 2px;position:relative;transition:height .8s}
+.trend div span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:11.5px;color:var(--mute)}
+.tl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px;direction:ltr}
+
+/* admin */
+.admin .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.seg2{display:inline-flex;background:rgba(0,37,62,.07);border-radius:12px;padding:4px}
+.seg2 button{border:0;background:none;padding:8px 14px;border-radius:9px;cursor:pointer;font-weight:600;font-size:14px}
+.seg2 button.on{background:#fff;box-shadow:0 2px 6px rgba(0,37,62,.12)}
+.admin input,.admin textarea{padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:15px}
+.admin textarea{width:100%;min-height:120px;font-size:13.5px;direction:ltr;text-align:left}
+.admin .hint{color:var(--mute);font-size:13.5px;margin:6px 0 0}
+.admin .btn{min-height:44px;font-size:14.5px;padding:0 18px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;transition:transform .3s,opacity .3s;opacity:0;z-index:50}
+#toast.on{transform:translateX(-50%) translateY(0);opacity:1}
+.gate{color:var(--mute);padding:20px;text-align:center;background:repeating-linear-gradient(135deg,rgba(255,255,255,.5) 0 8px,rgba(0,37,62,.04) 8px 16px);border-radius:14px}
+.foot{color:var(--mute);font-size:12.5px;text-align:center;padding:26px 0 10px}
+.fade{animation:fd .5s ease both}@keyframes fd{from{opacity:0;transform:translateY(8px)}}
+.explain{background:rgba(0,37,62,.04);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:14px}.explain p{margin:6px 0}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form id="lf" class="glass">
+    <img src="assets/logo.webp" alt="وزارة الإسكان والتخطيط العمراني">
+    <h1 class="display">إدارة الاستبانة</h1>
+    <p>فريق الإجادة المؤسسية</p>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="رمز الدخول" aria-label="رمز الدخول">
+    <button class="btn" type="submit">دخول</button>
+    <p id="lerr" role="alert"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="hdr"><div class="wrap">
+    <img src="assets/logo.webp" alt="وزارة الإسكان والتخطيط العمراني">
+    <div class="sp"></div>
+    <span class="pill" id="status">—</span>
+    <a class="btn alt" href="dashboard.html">لوحة النتائج</a>
+    <button class="btn alt" id="bOut" type="button">خروج</button>
+  </div></header>
+  <main class="wrap admin">
+    <section class="headline glass fade"><div><small>فريق الإجادة المؤسسية</small><h1 class="display">إدارة الاستبانة</h1>
+      <div class="meta2"><span>الردود: <b id="aN">—</b></span><span>الروابط الفردية: <b id="aT">—</b></span></div></div><img src="assets/ejada.webp" alt="إجادة"></section>
+
+    <section class="sec grid2">
+      <div class="card glass">
+        <h3 style="font-size:18px">١. فتح وإغلاق الاستبانة</h3>
+        <p class="hint">عند الإغلاق لا يستطيع أحد الإجابة، وتبقى النتائج محفوظة في اللوحة.</p>
+        <div class="row"><button class="btn" id="bToggle" type="button">—</button></div>
+
+        <h3 style="font-size:18px;margin-top:24px">٢. طريقة الوصول</h3>
+        <div class="row"><div class="seg2" id="mode"><button type="button" data-m="open">رابط عام واحد</button><button type="button" data-m="token">روابط فردية لمرة واحدة</button></div></div>
+        <div class="explain">
+          <p><b>رابط عام واحد:</b> نفس الرابط للجميع، تنشره في البريد أو قروبات الواتساب. الأسهل، لكن الشخص يقدر يجاوب أكثر من مرة لو فتحه من متصفح ثاني.</p>
+          <p><b>روابط فردية:</b> كل موظف يستلم رابطًا خاصًا يقبل إجابة واحدة فقط. يمنع التكرار تمامًا، لكن يحتاج إرسال رسالة لكل موظف (دمج المراسلات في Outlook).</p>
+        </div>
+        <p class="hint" id="modeHint"></p>
+      </div>
+
+      <div class="card glass">
+        <h3 style="font-size:18px">٣. رسالة النشر</h3>
+        <p class="hint" id="shareHint"></p>
+        <textarea id="msgTxt" aria-label="نص الرسالة" style="direction:rtl;text-align:right;min-height:170px"></textarea>
+        <div class="row"><button class="btn alt" id="bCopyMsg" type="button">نسخ الرسالة</button><a class="btn alt" id="bWa" target="_blank" rel="noopener">فتح في واتساب</a></div>
+      </div>
+    </section>
+
+    <section class="sec card glass" id="tokBox">
+      <h3 style="font-size:18px">٤. إنشاء روابط فردية</h3>
+      <p class="hint">تُستخدم فقط عند اختيار «روابط فردية». أنشئ عددًا يساوي عدد الموظفين، ثم نزّلها Excel ووزّعها. الإجابة لا تُربط بالرابط.</p>
+      <div class="row"><input id="tCount" type="number" min="1" max="2000" value="50" style="width:110px" aria-label="عدد الروابط"><input id="tLabel" type="text" placeholder="وسم اختياري (مثل: الدفعة 1)" style="flex:1;min-width:200px" aria-label="وسم الدفعة"><button class="btn teal" id="bGen" type="button">إنشاء</button></div>
+      <textarea id="tOut" readonly aria-label="الروابط" placeholder="ستظهر الروابط هنا" style="margin-top:10px"></textarea>
+      <div class="row"><button class="btn alt" id="bCopyT" type="button">نسخ الروابط</button><button class="btn alt" id="bDlT" type="button">تنزيل Excel (CSV)</button><button class="btn alt" id="bUnused" type="button">عرض غير المستخدمة</button></div>
+      <p class="hint" id="tStat"></p>
+    </section>
+    <p class="foot">وزارة الإسكان والتخطيط العمراني — دائرة المتابعة والتقييم</p>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+<script>
+{
+const SB="https://dkcclqcwaagkoprwzwfk.supabase.co",KEY="sb_publishable_B4gDM4D0syIGTi7MNimkbw_4hnl46md";
+const rpc=(fn,b)=>fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(b)});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const N=v=>`<span class="num">${v}</span>`;
+const P=v=>v==null?"—":`<span class="num">${Number(v).toFixed(v%1?1:0)}%</span>`;
+const LV=[[90,"ممتاز","var(--l1)"],[71,"جيد","var(--l2)"],[60,"متوسط","var(--l3)"],[40,"دون المتوسط","var(--l4)"],[11,"منخفض","var(--l5)"],[0,"غير مقبول","var(--l6)"]];
+const lvl=p=>LV.find(l=>p>=l[0])||LV[5];
+const SURVEY=new URL("./",location.href).href;
+let PW=null,D=null,timer=null,sortKey="n",sortDir=-1,mode="token";
+try{PW=sessionStorage.getItem("ejada_pw")}catch(e){}
+const toast=t=>{const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),2200)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast("تم النسخ")}catch(e){toast("تعذّر النسخ")}};
+const download=(name,rows)=>{const csv="\ufeff"+rows.map(r=>r.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+
+async function load(){
+  const r=await rpc("get_dashboard",{p_pass:PW,p_directorate:null});
+  if(!r.ok){const t=await r.text();throw new Error(t.includes("unauthorized")?"auth":"net")}
+  D=await r.json();render();
+}
+async function login(pw){
+  PW=pw;$("lerr").textContent="جارٍ التحقق…";
+  try{await load();try{sessionStorage.setItem("ejada_pw",pw)}catch(e){}
+    $("login").hidden=true;$("app").hidden=false;
+  }catch(e){$("lerr").textContent=e.message==="auth"?"رمز الدخول غير صحيح.":"تعذّر الاتصال، حاول مرة أخرى.";PW=null}
+}
+$("lf").addEventListener("submit",e=>{e.preventDefault();login($("pw").value)});
+$("bOut").onclick=()=>{try{sessionStorage.removeItem("ejada_pw")}catch(e){}location.reload()};
+function render(){
+  const st=$("status");st.textContent=D.open?"تستقبل الردود":"مغلقة";st.style.setProperty("--c",D.open?"#2e9a5e":"#d9443f");
+  $("bToggle").textContent=D.open?"إغلاق الاستبانة":"فتح الاستبانة";$("bToggle").className="btn "+(D.open?"alt":"teal");
+  mode=D.mode;[...$("mode").children].forEach(b=>b.classList.toggle("on",b.dataset.m===mode));
+  $("modeHint").innerHTML=`<b>المفعّل الآن:</b> ${mode==="token"?"روابط فردية لمرة واحدة":"رابط عام واحد"}`;
+  $("tokBox").style.opacity=mode==="token"?1:.55;
+  $("shareHint").textContent=mode==="token"?"في وضع الروابط الفردية: استبدل الرابط في الرسالة برابط كل موظف من القسم ٤.":"انسخ الرسالة وأرسلها في البريد أو القروبات. الرابط العام مضمّن فيها.";
+  const tk=D.tokens||{issued:0,used:0};$("aN").innerHTML=N(D.total);$("aT").innerHTML=`${N(tk.used)} مستخدم من ${N(tk.issued)}`;
+  if(!$("msgTxt").value)$("msgTxt").value=`زملائي الأعزاء،\nيدعوكم فريق الإجادة المؤسسية في وزارة الإسكان والتخطيط العمراني للمشاركة في استبانة بيئة العمل 2026.\nالاستبانة لا تطلب الاسم أو أي بيانات تعريفية، وتستغرق نحو 5 دقائق:\n${SURVEY}\nشاكرين لكم مشاركتكم.`;
+  $("bWa").href="https://wa.me/?text="+encodeURIComponent($("msgTxt").value);
+}
+// admin
+$("bToggle").onclick=async()=>{const b=$("bToggle");
+  if(!b._armed){b._armed=1;b.textContent=D.open?"تأكيد الإغلاق؟ اضغط مرة أخرى":"تأكيد الفتح؟ اضغط مرة أخرى";setTimeout(()=>{b._armed=0;render()},4000);return}
+  b._armed=0;const r=await rpc("set_setting",{p_pass:PW,p_key:"survey_open",p_value:D.open?"false":"true"});
+  if(r.ok){toast(D.open?"تم إغلاق الاستبانة":"تم فتح الاستبانة");load()}else toast("تعذّر التنفيذ")};
+$("mode").onclick=async e=>{const b=e.target.closest("button");if(!b||b.dataset.m===mode)return;
+  const r=await rpc("set_setting",{p_pass:PW,p_key:"access_mode",p_value:b.dataset.m});
+  if(r.ok){toast("تم تغيير طريقة الوصول");load()}else toast("تعذّر التنفيذ")};
+let lastLinks=[];
+const showLinks=list=>{lastLinks=list;$("tOut").value=list.map(x=>SURVEY+"?t="+x.code).join("\n")};
+$("bGen").onclick=async()=>{const n=Number($("tCount").value);if(!(n>=1&&n<=2000))return toast("العدد من 1 إلى 2000");
+  $("bGen").disabled=true;const r=await rpc("generate_tokens",{p_pass:PW,p_count:n,p_label:$("tLabel").value||null});$("bGen").disabled=false;
+  if(!r.ok)return toast("تعذّر الإنشاء");const codes=await r.json();showLinks(codes.map(c=>({code:c,label:$("tLabel").value})));
+  $("tStat").textContent=`تم إنشاء ${codes.length} رابطًا.`;toast("تم إنشاء الروابط");load()};
+$("bUnused").onclick=async()=>{const r=await rpc("list_tokens",{p_pass:PW,p_unused_only:true});if(!r.ok)return toast("تعذّر التحميل");
+  const l=await r.json();showLinks(l);$("tStat").textContent=`${l.length} رابطًا لم يُستخدم بعد.`};
+$("bCopyT").onclick=()=>$("tOut").value?copy($("tOut").value):toast("لا توجد روابط");
+$("bDlT").onclick=()=>lastLinks.length?download("روابط-الاستبانة.csv",[["الرقم","الوسم","الرابط"],...lastLinks.map((x,i)=>[i+1,x.label||"",SURVEY+"?t="+x.code])]):toast("لا توجد روابط");
+$("bCopyMsg").onclick=()=>copy($("msgTxt").value);
+$("msgTxt").oninput=()=>$("bWa").href="https://wa.me/?text="+encodeURIComponent($("msgTxt").value);
+if(PW)login(PW);
+}
+</script>
+</body>
+</html>
