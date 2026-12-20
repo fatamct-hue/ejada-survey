@@ -62,6 +62,18 @@ main{padding:22px 0 50px}
 .axis .m{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:14px;margin-top:8px}
 .axis .m b{color:var(--ink)}
 
+.inds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:1100px){.inds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.inds{grid-template-columns:minmax(0,1fr)}}
+.ind{padding:18px;position:relative}
+.ind h3{font-size:16px;line-height:1.35;min-height:44px}
+.ind .v{font-size:46px;font-weight:900;line-height:1.1;margin-top:8px}
+.ind .extra{position:absolute;top:12px;left:12px;font-size:11.5px;color:var(--mute);background:rgba(0,37,62,.06);padding:2px 8px;border-radius:999px}
+.ind .m{color:var(--mute);font-size:13px;margin-top:4px}
+.track{position:relative;height:10px;border-radius:6px;background:rgba(0,37,62,.08);margin-top:12px;direction:ltr}
+.track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1.5px;background:rgba(0,37,62,.4)}
+.track i{position:absolute;top:0;height:100%;border-radius:6px;transition:all 1s}
+.small{display:inline-block;font-size:11px;color:var(--sand);border:1px solid var(--sand);border-radius:999px;padding:0 6px;margin-inline-start:6px;vertical-align:1px}
 /* scale legend */
 .levels{display:flex;height:10px;border-radius:6px;overflow:hidden;direction:ltr;margin:10px 0 4px}
 .levels i{display:block;height:100%}
@@ -157,23 +169,23 @@ table.heat{border-collapse:separate;border-spacing:4px;width:100%;font-size:14px
 
     <div class="kpis" id="kpis"></div>
 
-    <section class="sec"><h2>المحاور</h2><p class="sub">نسبة الرضا = نسبة من اختاروا 4 أو 5. الألوان وفق مستويات قياس الأداء.</p>
+    <section class="sec"><h2>المؤشرات الرسمية</h2><p class="sub">المؤشر = (عدد المروّجين − عدد الناقدين) ÷ إجمالي الإجابات. المروّج 4–5 والناقد 1–2، وفي eNPS المروّج 9–10 والناقد 0–6. المدى من −100 إلى +100.</p>
       <div class="levels" id="lvlBar"></div><div class="lvl-lab" id="lvlLab"></div>
-      <div class="grid3" id="axes" style="margin-top:14px"></div></section>
+      <div class="inds" id="inds"></div></section>
 
-    <section class="sec grid2 rank">
-      <div class="card glass"><h3><span class="tag" style="background:var(--l2)">الأقوى</span> أعلى العبارات رضا</h3><ol id="top"></ol></div>
-      <div class="card glass"><h3><span class="tag" style="background:var(--l5)">أولوية التحسين</span> أدنى العبارات رضا</h3><ol id="low"></ol></div>
-    </section>
-
-    <section class="sec"><h2>نتائج العبارات</h2><p class="sub">يسار الخط: إجابات سلبية (1–2) · الرمادي في المنتصف: محايد (3) · يمين الخط: إيجابية (4–5)</p>
-      <div class="card glass"><div class="dv-legend"><span style="--c:#b8322e">غير موافق بشدة</span><span style="--c:#e8853d">غير موافق</span><span style="--c:#c9cfd3">محايد</span><span style="--c:#5fb3ab">موافق</span><span style="--c:#006452">موافق بشدة</span></div><div id="dv"></div></div></section>
-
-    <section class="sec"><h2>المديريات × المحاور</h2><p class="sub">نسبة الرضا لكل مديرية. اضغط عنوان العمود للترتيب. المديريات التي يقل المشاركون فيها عن 5 مخفية للحفاظ على السرية.</p>
+    <section class="sec"><h2>المؤشرات حسب التقسيم الإداري</h2><p class="sub">تُحسب من أول رد. اضغط عنوان العمود للترتيب. التقسيمات التي ردودها أقل من 3 مميزة بعلامة «عينة صغيرة».</p>
       <div class="card glass scroll"><table class="heat" id="heat"></table></div></section>
 
+    <section class="sec grid2 rank">
+      <div class="card glass"><h3><span class="tag" style="background:var(--l2)">الأقوى</span> أعلى العبارات</h3><ol id="top"></ol></div>
+      <div class="card glass"><h3><span class="tag" style="background:var(--l5)">أولوية التحسين</span> أدنى العبارات</h3><ol id="low"></ol></div>
+    </section>
+
+    <section class="sec"><h2>نتائج العبارات</h2><p class="sub">يسار الخط: ناقدون (1–2) · الرمادي: محايد (3) · يمين الخط: مروّجون (4–5) · الرقم = صافي العبارة</p>
+      <div class="card glass"><div class="dv-legend"><span style="--c:#b8322e">غير موافق بشدة</span><span style="--c:#e8853d">غير موافق</span><span style="--c:#c9cfd3">محايد</span><span style="--c:#5fb3ab">موافق</span><span style="--c:#006452">موافق بشدة</span></div><div id="dv"></div></div></section>
+
     <section class="sec grid2">
-      <div class="card glass"><h2 style="font-size:20px">مؤشر الانتماء eNPS</h2><p class="sub" style="color:var(--mute);font-size:14px;margin:2px 0 8px">من ينصح بالوزارة (9–10) ناقص من لا ينصح (0–6)</p><div id="enps"></div></div>
+      <div class="card glass"><h2 style="font-size:20px">مؤشر الانتماء المؤسسي eNPS</h2><p class="sub" style="color:var(--mute);font-size:14px;margin:2px 0 8px">من ينصح بالوزارة (9–10) ناقص من لا ينصح (0–6)</p><div id="enps"></div></div>
       <div class="card glass"><h2 style="font-size:20px">الردود اليومية</h2><div id="trend"></div></div>
     </section>
 
@@ -214,7 +226,7 @@ const P=v=>v==null?"—":`<span class="num">${Number(v).toFixed(v%1?1:0)}%</span
 const LV=[[90,"ممتاز","var(--l1)"],[71,"جيد","var(--l2)"],[60,"متوسط","var(--l3)"],[40,"دون المتوسط","var(--l4)"],[11,"منخفض","var(--l5)"],[0,"غير مقبول","var(--l6)"]];
 const lvl=p=>LV.find(l=>p>=l[0])||LV[5];
 const SURVEY=new URL("./",location.href).href;
-let PW=null,D=null,timer=null,sortKey="fav",sortDir=-1,mode="token";
+let PW=null,D=null,timer=null,sortKey="n",sortDir=-1,mode="token";
 try{PW=sessionStorage.getItem("ejada_pw")}catch(e){}
 const toast=t=>{const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),2200)};
 const copy=async t=>{try{await navigator.clipboard.writeText(t);toast("تم النسخ")}catch(e){toast("تعذّر النسخ")}};
@@ -246,9 +258,12 @@ function ring(p,color,size=120){
   <text x="60" y="66" text-anchor="middle" font-family="Zarid,Tahoma" font-weight="900" font-size="24" fill="#00253e">${p==null?"—":Math.round(p)+"%"}</text></svg>`;
 }
 
+const LVN=v=>v<0?LV[5]:lvl(v); // negative net = غير مقبول
+const S=v=>v==null?"—":`<span class="num">${v>0?"+":""}${Number(v).toFixed(v%1?1:0)}</span>`;
+function track(v,c){if(v==null)return `<div class="track"></div>`;const w=Math.abs(v)/2,l=v>=0?50:50-w;return `<div class="track"><i style="left:${l}%;width:${w}%;background:${c}"></i></div>`}
+
 function render(){
-  const k=D.k,ok=D.scope_n>=k,dirs=D.directorates||[],ax=D.axes||[];
-  // scope select (keep choice)
+  const ok=D.scope_n>0,dirs=D.directorates||[],inds=D.indicators||[];
   const sel=$("scope"),cv=sel.value;
   if(sel.options.length<=1)sel.innerHTML=`<option value="">الوزارة كاملة</option>`+dirs.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("");
   sel.value=cv;
@@ -259,81 +274,84 @@ function render(){
   mode=D.mode;[...$("mode").children].forEach(b=>b.classList.toggle("on",b.dataset.m===mode));
   $("modeHint").textContent=mode==="token"?"الوضع الحالي: لا تُقبل الإجابة إلا من رابط فردي لم يُستخدم. يمنع التكرار من أي متصفح أو جهاز.":"الوضع الحالي: رابط واحد للجميع. أسهل في النشر بالمجموعات، لكن يمكن لشخص الإجابة أكثر من مرة من متصفحات مختلفة.";
 
-  // headline
-  if(ok&&ax.length){const s=[...ax].filter(a=>a.fav!=null).sort((a,b)=>b.fav-a.fav),hi=s[0],lo=s[s.length-1];
-    $("hTitle").innerHTML=`«${esc(hi.name)}» الأعلى رضا بنسبة ${P(hi.fav)}، و«${esc(lo.name)}» الأدنى بنسبة ${P(lo.fav)}`;
+  // headline from the four official indicators
+  const off=inds.filter(i=>!i.extra&&i.net!=null);
+  if(ok&&off.length){const s=[...off].sort((a,b)=>b.net-a.net),hi=s[0],lo=s[s.length-1];
+    $("hTitle").innerHTML=`«${esc(hi.name.replace("مؤشر ",""))}» الأعلى بصافي ${S(hi.net)}، و«${esc(lo.name.replace("مؤشر ",""))}» الأدنى بصافي ${S(lo.net)}`;
     $("hSub").innerHTML=`بناءً على ${N(D.scope_n)} ردًا · آخر تحديث ${N(new Date(D.generated_at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}))}`;
-  }else{$("hTitle").textContent=D.scope_n?`وصلت ${D.scope_n} ردود حتى الآن`:"بانتظار أول الردود";$("hSub").textContent=`تظهر النتائج التفصيلية بعد وصول ${k} ردود على الأقل في النطاق المختار، حفاظًا على السرية.`}
+  }else{$("hTitle").textContent="بانتظار أول الردود";$("hSub").textContent="تظهر المؤشرات فور وصول أول رد."}
 
   // kpis
   const tk=D.tokens||{issued:0,used:0},hc=dirs.reduce((a,d)=>a+(d.headcount||0),0);
-  let rateTxt="—",rateSub="أضف أعداد الموظفين أو أنشئ روابط فردية",rateV=null;
+  let rateTxt="—",rateSub="أنشئ روابط فردية أو أضف أعداد الموظفين",rateV=null;
   if(D.mode==="token"&&tk.issued){rateV=tk.used/tk.issued*100;rateTxt=P(rateV);rateSub=`${tk.used} من ${tk.issued} رابطًا مستخدمًا`}
   else if(hc){rateV=D.total/hc*100;rateTxt=P(rateV);rateSub=`${D.total} من ${hc} موظفًا`}
-  const L=ok&&D.overall_fav!=null?lvl(D.overall_fav):null,e=D.enps;
+  const active=dirs.filter(d=>d.n>0).length;
   $("kpis").innerHTML=[
     `<div class="kpi glass"><span>إجمالي الردود</span><b>${N(D.total)}</b><small>اليوم: ${N(D.today)}</small></div>`,
     `<div class="kpi glass"><span>نسبة المشاركة</span><b>${rateTxt}</b><small>${esc(rateSub)}</small><div class="bar"><i style="width:${rateV||0}%"></i></div></div>`,
-    `<div class="kpi glass"><span>نسبة الرضا العامة</span><b style="color:${L?L[2]:"inherit"}">${ok?P(D.overall_fav):"—"}</b><small>${L?`<span class="tag" style="background:${L[2]}">${L[1]}</span>`:"موافق أو موافق بشدة"}</small></div>`,
-    `<div class="kpi glass"><span>المتوسط العام</span><b>${ok?N(Number(D.overall).toFixed(2)):"—"}</b><small>من ${N(5)} · سلبي ${ok?P(D.overall_neg):"—"}</small></div>`,
-    `<div class="kpi glass"><span>مؤشر الانتماء eNPS</span><b style="color:${e?(e.score>=0?"var(--l2)":"var(--l5)"):"inherit"}">${e?N((e.score>0?"+":"")+e.score):"—"}</b><small>من −100 إلى +100</small></div>`
+    `<div class="kpi glass"><span>التقسيمات المشاركة</span><b>${N(active)}<small style="display:inline;font-size:18px"> / ${dirs.length}</small></b><small>تقسيم لديه رد واحد على الأقل</small></div>`,
+    `<div class="kpi glass"><span>ردود النطاق المعروض</span><b>${N(D.scope_n)}</b><small>${esc(scopeName)}</small></div>`,
+    `<div class="kpi glass"><span>متوسط المؤشرات الأربعة</span>${(()=>{const v=off.length?Math.round(off.reduce((a,i)=>a+i.net,0)/off.length*10)/10:null,l=v==null?null:LVN(v);return `<b style="color:${l?l[2]:"inherit"}">${S(v)}</b><small>${l?`<span class="tag" style="background:${l[2]}">${l[1]}</span>`:"—"}</small>`})()}</div>`
   ].join("");
 
   // levels legend
   $("lvlBar").innerHTML=[[10,"var(--l6)"],[29,"var(--l5)"],[19,"var(--l4)"],[11,"var(--l3)"],[19,"var(--l2)"],[12,"var(--l1)"]].map(([w,c])=>`<i style="width:${w}%;background:${c}"></i>`).join("");
-  $("lvlLab").innerHTML=[...LV].reverse().map(l=>`<span style="--c:${l[2]}">${l[1]}</span>`).join("");
+  $("lvlLab").innerHTML=[...LV].reverse().map(l=>`<span style="--c:${l[2]}">${l[1]}${l[0]===0?" (والسالب)":""}</span>`).join("");
 
-  // axes
-  $("axes").innerHTML=ax.map(a=>{const l=ok&&a.fav!=null?lvl(a.fav):null;
-    return `<div class="axis glass fade">${ring(ok?a.fav:null,l?l[2]:"#ccc")}<div><h3>${esc(a.name)}</h3>${l?`<span class="tag" style="background:${l[2]};margin-top:6px">${l[1]}</span>`:""}
-    <div class="m"><span>المتوسط <b>${ok?N(Number(a.avg).toFixed(2)):"—"}</b></span><span>سلبي <b>${ok?P(a.neg):"—"}</b></span></div></div></div>`}).join("");
-
-  // top / low
-  const qs=(D.questions||[]).filter(q=>q.fav!=null),axName=id=>ax.find(a=>a.id===id)?.name||"";
-  const item=q=>`<li><span>${esc(q.text)}<em>${esc(axName(q.axis_id))}</em></span><b style="color:${lvl(q.fav)[2]}">${P(q.fav)}</b></li>`;
-  if(ok&&qs.length){const s=[...qs].sort((a,b)=>b.fav-a.fav);$("top").innerHTML=s.slice(0,3).map(item).join("");$("low").innerHTML=s.slice(-3).reverse().map(item).join("")}
-  else{$("top").innerHTML=$("low").innerHTML=`<li class="gate">تظهر بعد وصول ${k} ردود</li>`}
-
-  // diverging
-  const C=["#b8322e","#e8853d","#c9cfd3","#5fb3ab","#006452"];
-  $("dv").innerHTML=ok?ax.map(a=>`<h3 class="dvh">${esc(a.name)}</h3>`+(D.questions||[]).filter(q=>q.axis_id===a.id).map(q=>{
-    const t=q.dist.reduce((x,y)=>x+y,0)||1,p=q.dist.map(n=>n/t*100),left=50-(p[0]+p[1]+p[2]/2)/2;
-    return `<div class="dvr"><span>${esc(q.text)}${q.na?`<em style="font-style:normal;color:var(--mute);font-size:12px"> · ${q.na} لا ينطبق</em>`:""}</span><div class="dvb" title="1:${q.dist[0]} 2:${q.dist[1]} 3:${q.dist[2]} 4:${q.dist[3]} 5:${q.dist[4]}"><div class="seg" style="left:${left}%;width:${50}%">${p.map((v,i)=>`<i style="width:${v}%;background:${C[i]}"></i>`).join("")}</div></div><b style="color:${lvl(q.fav)[2]}">${P(q.fav)}</b></div>`}).join("")).join(""):`<div class="gate">تظهر بعد وصول ${k} ردود</div>`;
+  // indicator cards
+  $("inds").innerHTML=inds.map(i=>{const l=i.net==null?null:LVN(i.net);
+    return `<div class="ind glass fade">${i.extra?`<span class="extra">إضافي</span>`:""}<h3>${esc(i.name)}</h3>
+    <div class="v" style="color:${l?l[2]:"var(--mute)"}">${S(i.net)}</div>${l?`<span class="tag" style="background:${l[2]}">${l[1]}</span>`:""}
+    ${track(i.net,l?l[2]:"#ccc")}<div class="m">مروّجون ${N(i.prom||0)} · ناقدون ${N(i.crit||0)} · من ${N(i.answered)} إجابة</div></div>`}).join("");
 
   heat();
 
+  // top / low statements by net
+  const qs=(D.questions||[]).filter(q=>q.net!=null);
+  const item=q=>`<li><span>${esc(q.text)}</span><b style="color:${LVN(q.net)[2]}">${S(q.net)}</b></li>`;
+  if(qs.length){const s=[...qs].sort((a,b)=>b.net-a.net);$("top").innerHTML=s.slice(0,3).map(item).join("");$("low").innerHTML=s.slice(-3).reverse().map(item).join("")}
+  else $("top").innerHTML=$("low").innerHTML=`<li class="gate">تظهر بعد أول رد</li>`;
+
+  // diverging per statement, grouped by indicator
+  const C=["#b8322e","#e8853d","#c9cfd3","#5fb3ab","#006452"];
+  const groups=inds.filter(i=>i.code!=="enps");
+  $("dv").innerHTML=qs.length?groups.map(g=>`<h3 class="dvh">${esc(g.name)}</h3>`+(D.questions||[]).filter(q=>q.indicator===g.code).map(q=>{
+    const t=q.dist.reduce((x,y)=>x+y,0)||1,p=q.dist.map(n=>n/t*100),left=50-(p[0]+p[1]+p[2]/2)/2;
+    return `<div class="dvr"><span>${esc(q.text)}${q.na?`<em style="font-style:normal;color:var(--mute);font-size:12px"> · ${q.na} لا ينطبق</em>`:""}</span><div class="dvb" title="1:${q.dist[0]} 2:${q.dist[1]} 3:${q.dist[2]} 4:${q.dist[3]} 5:${q.dist[4]}"><div class="seg" style="left:${left}%;width:50%">${p.map((v,i)=>`<i style="width:${v}%;background:${C[i]}"></i>`).join("")}</div></div><b style="color:${q.net==null?"var(--mute)":LVN(q.net)[2]}">${S(q.net)}</b></div>`}).join("")).join(""):`<div class="gate">تظهر بعد أول رد</div>`;
+
   // enps gauge
-  if(e){const a=(e.score+100)/200*Math.PI,x=150-110*Math.cos(a),y=150-110*Math.sin(a);
+  const e=inds.find(i=>i.code==="enps"),sp=D.enps_split;
+  if(e&&e.net!=null&&sp){const ang=(e.net+100)/200*Math.PI,x=150-110*Math.cos(ang),y=150-110*Math.sin(ang);
     $("enps").innerHTML=`<svg class="gauge" viewBox="0 0 300 175"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#d9443f"/><stop offset=".5" stop-color="#f2b33d"/><stop offset="1" stop-color="#2e9a5e"/></linearGradient></defs>
     <path d="M40 150 A110 110 0 0 1 260 150" fill="none" stroke="url(#g)" stroke-width="22" stroke-linecap="round"/>
     <line x1="150" y1="150" x2="${x}" y2="${y}" stroke="#00253e" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="150" r="10" fill="#00253e"/>
-    <text x="150" y="118" text-anchor="middle" font-family="Zarid,Tahoma" font-weight="900" font-size="38" fill="#00253e">${e.score>0?"+":""}${e.score}</text>
+    <text x="150" y="118" text-anchor="middle" font-family="Zarid,Tahoma" font-weight="900" font-size="38" fill="#00253e">${e.net>0?"+":""}${e.net}</text>
     <text x="34" y="172" font-size="12" fill="#5a6b78">-100</text><text x="244" y="172" font-size="12" fill="#5a6b78">+100</text></svg>
-    <div class="split"><i style="width:${e.detractors}%;background:var(--l5)"></i><i style="width:${e.passives}%;background:#c9cfd3"></i><i style="width:${e.promoters}%;background:var(--l2)"></i></div>
-    <div class="lvl-lab" style="justify-content:space-between;margin-top:8px"><span style="--c:var(--l5)">لا ينصحون ${P(e.detractors)}</span><span style="--c:#c9cfd3">محايدون ${P(e.passives)}</span><span style="--c:var(--l2)">ينصحون ${P(e.promoters)}</span></div>`}
-  else $("enps").innerHTML=`<div class="gate">يظهر بعد وصول ${k} ردود</div>`;
+    <div class="split"><i style="width:${sp.detractors}%;background:var(--l5)"></i><i style="width:${sp.passives}%;background:#c9cfd3"></i><i style="width:${sp.promoters}%;background:var(--l2)"></i></div>
+    <div class="lvl-lab" style="justify-content:space-between;margin-top:8px"><span style="--c:var(--l5)">لا ينصحون ${P(sp.detractors)}</span><span style="--c:#c9cfd3">محايدون ${P(sp.passives)}</span><span style="--c:var(--l2)">ينصحون ${P(sp.promoters)}</span></div>`}
+  else $("enps").innerHTML=`<div class="gate">يظهر بعد أول رد</div>`;
 
-  // trend
   const tr=(D.trend||[]).slice(-30),tm=Math.max(1,...tr.map(x=>x.n));
   $("trend").innerHTML=tr.length?`<div class="trend">${tr.map(x=>`<div style="height:${x.n/tm*100}%" title="${esc(x.d)}"><span>${x.n}</span></div>`).join("")}</div><div class="tl"><span>${esc(tr[0].d)}</span><span>${esc(tr[tr.length-1].d)}</span></div>`:`<div class="gate">لا توجد ردود بعد</div>`;
 
-  // share message
   if(!$("msgTxt").value)$("msgTxt").value=`زملائي الأعزاء،\nيدعوكم فريق الإجادة المؤسسية في وزارة الإسكان والتخطيط العمراني للمشاركة في استبانة بيئة العمل 2026.\nالاستبانة لا تطلب الاسم أو أي بيانات تعريفية، وتستغرق نحو 5 دقائق:\n${SURVEY}\nشاكرين لكم مشاركتكم.`;
   $("bWa").href="https://wa.me/?text="+encodeURIComponent($("msgTxt").value);
 }
 
 function heat(){
-  const k=D.k,ax=D.axes||[],dirs=[...(D.directorates||[])];
-  const val=d=>sortKey==="n"?d.n:sortKey==="name"?d.name:sortKey==="fav"?(d.fav??-1):(d.axes?.[sortKey]??-1);
+  const inds=D.indicators||[],dirs=[...(D.directorates||[])];
+  const val=d=>sortKey==="n"?d.n:sortKey==="name"?d.name:(d.ind?.[sortKey]??-999);
   dirs.sort((a,b)=>{const x=val(a),y=val(b);return typeof x==="string"?x.localeCompare(y,"ar")*-sortDir:(x-y)*sortDir});
   const th=(key,label)=>`<th data-k="${key}" class="${sortKey==key?"on":""}">${label}${sortKey==key?(sortDir<0?" ▼":" ▲"):""}</th>`;
-  const cell=v=>{if(v==null)return`<td class="hide">—</td>`;const l=lvl(v);return`<td class="c" style="background:${l[2]}">${P(v)}</td>`};
-  $("heat").innerHTML=`<thead><tr>${th("name","المديرية")}${th("n","الردود")}${ax.map(a=>th(a.id,esc(a.name))).join("")}${th("fav","العام")}</tr></thead><tbody>${
-    dirs.map(d=>`<tr><td>${esc(d.name)}</td><td class="n">${N(d.n)}${d.headcount?`<span class="rate"><i style="width:${Math.min(100,d.n/d.headcount*100)}%"></i></span>`:""}</td>${
-      d.fav==null?`<td class="hide" colspan="${ax.length+1}">${d.n?`أقل من ${k} مشاركين`:"لا ردود بعد"}</td>`:ax.map(a=>cell(d.axes?.[a.id])).join("")+cell(d.fav)}</tr>`).join("")}</tbody>`;
+  const cell=v=>{if(v==null)return`<td class="hide">—</td>`;const l=LVN(v);return`<td class="c" style="background:${l[2]}">${S(v)}</td>`};
+  const short=n=>n.replace("مؤشر ","").replace(" وأهم أهدافها","").replace("المؤسسي eNPS","eNPS");
+  $("heat").innerHTML=`<thead><tr>${th("name","التقسيم الإداري")}${th("n","الردود")}${inds.map(i=>th(i.code,esc(short(i.name)))).join("")}</tr></thead><tbody>${
+    dirs.map(d=>`<tr><td>${esc(d.name)}${d.n>0&&d.n<3?`<span class="small">عينة صغيرة</span>`:""}</td><td class="n">${N(d.n)}${d.headcount?`<span class="rate"><i style="width:${Math.min(100,d.n/d.headcount*100)}%"></i></span>`:""}</td>${
+      d.n===0?`<td class="hide" colspan="${inds.length}">لا ردود بعد</td>`:inds.map(i=>cell(d.ind?.[i.code])).join("")}</tr>`).join("")}</tbody>`;
 }
 $("heat").addEventListener("click",e=>{const t=e.target.closest("th");if(!t)return;const k=t.dataset.k;
-  sortDir=sortKey==k?-sortDir:(k==="name"?1:-1);sortKey=isNaN(k)?k:Number(k);heat()});
+  sortDir=sortKey==k?-sortDir:(k==="name"?1:-1);sortKey=k;heat()});
 
 // admin
 $("bToggle").onclick=async()=>{const b=$("bToggle");
@@ -355,12 +373,13 @@ $("bCopyT").onclick=()=>$("tOut").value?copy($("tOut").value):toast("لا توج
 $("bDlT").onclick=()=>lastLinks.length?download("روابط-الاستبانة.csv",[["الرقم","الوسم","الرابط"],...lastLinks.map((x,i)=>[i+1,x.label||"",SURVEY+"?t="+x.code])]):toast("لا توجد روابط");
 $("bCopyMsg").onclick=()=>copy($("msgTxt").value);
 $("msgTxt").oninput=()=>$("bWa").href="https://wa.me/?text="+encodeURIComponent($("msgTxt").value);
-$("bCsv").onclick=()=>{if(!D)return;const ax=D.axes||[],rows=[["القسم","البند","المتوسط من 5","نسبة الرضا %","عدد الإجابات"]];
-  ax.forEach(a=>rows.push(["محور",a.name,a.avg,a.fav,""]));
-  (D.questions||[]).forEach(q=>rows.push(["عبارة",q.text,q.avg,q.fav,q.answered]));
-  (D.directorates||[]).forEach(d=>rows.push(["مديرية",d.name,d.avg??"",d.fav??"",d.n]));
-  if(D.enps)rows.push(["eNPS","مؤشر الانتماء","",D.enps.score,""]);
-  download("نتائج-استبانة-بيئة-العمل.csv",rows)};
+$("bCsv").onclick=()=>{if(!D)return;const inds=D.indicators||[];
+  const rows=[["التقسيم الإداري","عدد الردود",...inds.map(i=>i.name)]];
+  (D.directorates||[]).forEach(d=>rows.push([d.name,d.n,...inds.map(i=>d.ind?.[i.code]??"")]));
+  rows.push(["الإجمالي العام",D.total,...inds.map(i=>i.net??"")]);
+  rows.push([]);rows.push(["العبارة","المؤشر","الصافي","المتوسط من 5","عدد الإجابات"]);
+  (D.questions||[]).forEach(q=>rows.push([q.text,(inds.find(i=>i.code===q.indicator)||{}).name||"",q.net??"",q.avg??"",q.answered]));
+  download("مؤشرات-الانتماء-المؤسسي-2026.csv",rows)};
 
 if(PW)login(PW);
 }
