@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استبانة بيئة العمل | وزارة الإسكان والتخطيط العمراني</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#0f446c;--cyan:#5ec7df;--bg:light-dark(#eef6f9,#0a2a44);--card:light-dark(#fff,#0f3a5c);--ink:light-dark(#0b2d48,#eaf6fa);--mute:light-dark(#4f6b80,#a6c4d4);--line:light-dark(#cfe2ea,#24557a);--sel:light-dark(#0f446c,#5ec7df);--selink:light-dark(#fff,#0a2a44);--warn:#e2574c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.25;margin:0}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{background:var(--navy);color:#fff;padding:22px 0 44px}
+.logo{display:block;max-width:min(520px,100%);max-height:90px;margin-inline-start:auto}
+.frame{margin-top:20px;border:2px solid var(--cyan);border-radius:18px;padding:30px 26px;clip-path:polygon(0 0,100% 0,100% 100%,44px 100%,0 calc(100% - 44px))}
+.hero h1{font-size:clamp(28px,5.4vw,44px);font-weight:700}
+.hero p{max-width:60ch;font-size:17px;color:#d3e9f2;margin:12px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:22px;color:var(--cyan);font-weight:600}
+.facts b{font-size:28px;font-weight:700;display:block;color:#fff;line-height:1.2}
+.anon{display:inline-flex;gap:8px;align-items:center;margin-top:20px;background:rgba(94,199,223,.16);border-radius:10px;padding:8px 14px;font-size:15px}
+.anon::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--cyan)}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:10px;font-size:14px;color:var(--mute)}
+.track{flex:1;height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--cyan);transition:width .3s}
+
+main{padding:20px 0 60px}
+.sec{margin-top:34px}
+.sec h2{display:inline-block;font-size:20px;font-weight:700;background:var(--navy);color:#fff;padding:8px 20px 8px 34px;clip-path:polygon(0 0,100% 0,100% 100%,18px 100%,0 calc(100% - 18px));border-radius:12px 12px 12px 0}
+.hint{color:var(--mute);font-size:14px;margin:8px 0 0}
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px;margin:14px 0 0}
+.q.bad{border-color:var(--warn)}
+.qt{font-weight:600;font-size:17px;margin:0 0 12px;padding:0}
+.qt i{font-style:normal;display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:var(--cyan);color:#0a2a44;font-size:14px;font-weight:700;margin-inline-end:8px}
+.qt em{font-style:normal;color:var(--warn)}
+.sc{display:grid;gap:6px}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;inset:0;margin:0}
+.opt span{display:flex;align-items:center;justify-content:center;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-weight:600;text-align:center;padding:4px 6px}
+.opt input:checked+span{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+.opt input:focus-visible+span{outline:3px solid var(--cyan);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);margin-top:6px}
+.na span{font-size:14px;font-weight:400}
+select,textarea{width:100%;font-size:16px;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.err{color:var(--warn);font-size:14px;margin:8px 0 0;display:none}
+.q.bad .err{display:block}
+.send{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.btn{background:var(--navy);color:#fff;border:2px solid var(--cyan);border-radius:12px;padding:0 36px;min-height:50px;font-weight:700;font-size:17px;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.state{display:none;padding:70px 0 90px;text-align:center}
+.state h2{font-size:clamp(26px,5vw,38px);font-weight:700;color:light-dark(var(--navy),var(--cyan))}
+.state p{color:var(--mute);font-size:17px}
+.loading{padding:40px 0;color:var(--mute)}
+@media(max-width:560px){.sc.s11{grid-template-columns:repeat(6,minmax(0,1fr))!important}.ends.e11{width:100%!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="logo.png" alt="وزارة الإسكان والتخطيط العمراني" onerror="this.remove()">
+    <div class="frame">
+      <h1>أهلاً وسهلاً فيك، رأيك يهمنا</h1>
+      <p>نؤمن أن تحسين بيئة العمل يبدأ من الداخل، ولذلك يهمنا أن نسمع رأيك. رأيك الصريح يساعدنا نوصل للأفضل.</p>
+      <div class="facts">
+        <div><b id="fq">—</b>سؤالًا</div>
+        <div><b>5–7</b>دقائق تقريبًا</div>
+        <div><b id="fa">—</b>محاور</div>
+      </div>
+      <div class="anon">لا نطلب اسمك ولا بريدك ولا رقمك</div>
+    </div>
+  </div>
+</header>
+
+<div class="bar" id="bar"><div class="wrap"><span id="cnt">0 من 0</span><div class="track"><div class="fill" id="fill"></div></div></div></div>
+
+<main class="wrap" id="main">
+  <p class="loading" id="loading">جارٍ تحميل الأسئلة…</p>
+  <form id="f" novalidate></form>
+  <div class="send" id="sendbox" hidden>
+    <button class="btn" id="go" type="button">إرسال الإجابات</button>
+    <span id="msg" role="status"></span>
+  </div>
+  <p class="note">لا تُحفظ أي بيانات تعريفية معك. تظهر النتائج لفريق الإجادة المؤسسية مجمّعة فقط، ولا تُعرض نتائج أي مديرية يقل عدد المشاركين فيها عن خمسة.</p>
+</main>
+
+<section class="state wrap" id="done">
+  <h2>ممتنين لك على وقتك ومساهمتك.</h2>
+  <p id="dmsg">وصلتنا إجاباتك بدون أي بيانات تعريفية.</p>
+</section>
+<section class="state wrap" id="closed">
+  <h2>الاستبانة مغلقة حاليًا</h2>
+  <p>شكرًا لاهتمامك. انتهت فترة استقبال الإجابات.</p>
+</section>
+
+<script>
+{
+const SB="https://dkcclqcwaagkoprwzwfk.supabase.co", KEY="sb_publishable_B4gDM4D0syIGTi7MNimkbw_4hnl46md";
+const H={apikey:KEY,"Content-Type":"application/json"};
+const get=p=>fetch(SB+"/rest/v1/"+p,{headers:H}).then(r=>{if(!r.ok)throw r;return r.json()});
+const rpc=(fn,body)=>fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:H,body:JSON.stringify(body||{})});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const LAB={agr:["غير موافق بشدة","محايد","موافق بشدة"],sat:["غير راضٍ إطلاقًا","محايد","راضٍ جدًا"],nps:["غير محتمل إطلاقًا","","محتمل جدًا"]};
+const DONE_KEY="ejada_survey_2026_done";
+const show=id=>{$("main").style.display="none";$("bar").style.display="none";$(id).style.display="block";scrollTo(0,0)};
+
+let Q=[],REQ=[];
+const scale=(name,from,to,lab,na,big)=>{
+  const c=to-from+1,t=c+(na?1:0);
+  let h=`<div class="sc${big?" s11":""}" style="grid-template-columns:repeat(${t},minmax(0,1fr))">`;
+  for(let v=from;v<=to;v++)h+=`<label class="opt"><input type="radio" name="${name}" value="${v}"><span>${v}</span></label>`;
+  if(na)h+=`<label class="opt na" title="عملي لا يتطلب التعامل مع هذه الجهة"><input type="radio" name="${name}" value="NA"><span>لا ينطبق</span></label>`;
+  return h+`</div><div class="ends${big?" e11":""}" style="width:${c/t*100}%"><span>${lab[0]}</span>${lab[1]?`<span>${lab[1]}</span>`:""}<span>${lab[2]}</span></div>`;
+};
+
+async function init(){
+  try{if(localStorage.getItem(DONE_KEY)){$("dmsg").textContent="سبق أن أرسلت إجاباتك من هذا الجهاز. شكرًا لك.";show("done");return}}catch(e){}
+  let axes,qs,deps,open;
+  try{
+    [axes,qs,deps,open]=await Promise.all([
+      get("axes?select=id,name,sort&order=sort"),
+      get("questions?select=id,axis_id,text,kind,required,sort&order=sort"),
+      get("directorates?select=id,name&order=sort"),
+      rpc("survey_status").then(r=>r.json())]);
+  }catch(e){$("loading").textContent="تعذّر تحميل الاستبانة. تحقق من الاتصال وأعد تحميل الصفحة.";return}
+  if(open!==true){show("closed");return}
+  let n=0,html="";
+  for(const a of axes){
+    const list=qs.filter(q=>q.axis_id===a.id);if(!list.length)continue;
+    const opt=list.every(q=>!q.required);
+    html+=`<section class="sec"><h2>${esc(a.name)}</h2>${opt?`<p class="hint">أسئلة هذا المحور اختيارية</p>`:""}`;
+    for(const q of list){
+      q.n=++n;q.name="q"+q.id;Q.push(q);
+      html+=`<fieldset class="q" id="w${q.name}"><legend class="qt"><i>${q.n}</i>${esc(q.text)}${q.required?" <em>*</em>":""}</legend>${scale(q.name,1,5,LAB[q.kind],q.kind==="sat")}<p class="err">هذا السؤال مطلوب</p></fieldset>`;
+    }
+    html+=`</section>`;
+  }
+  const np=++n, dp=++n;
+  html+=`<section class="sec"><h2>الانتماء المؤسسي</h2>
+  <fieldset class="q" id="wnps"><legend class="qt"><i>${np}</i>ما مدى احتمالية نصحك أو تشجيعك لأفراد عائلتك أو أحد أصدقائك للانضمام إلى الوزارة؟ <em>*</em></legend>${scale("nps",0,10,LAB.nps,false,true)}<p class="err">هذا السؤال مطلوب</p></fieldset>
+  <div class="q" id="wdep"><label class="qt" for="dep"><i>${dp}</i>التقسيم الإداري الذي تعمل فيه <em>*</em></label>
+    <select id="dep"><option value="">اختر من القائمة</option>${deps.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("")}</select><p class="err">هذا السؤال مطلوب</p></div>
+  <div class="q"><label class="qt" for="st"><i>${++n}</i>ما أبرز ما يميز بيئة العمل في الوزارة؟ (اختياري)</label><textarea id="st" maxlength="1000" placeholder="لا تكتب أسماء أشخاص أو ما يدل عليك"></textarea></div>
+  <div class="q"><label class="qt" for="im"><i>${++n}</i>ما أهم شيء تقترح تحسينه؟ (اختياري)</label><textarea id="im" maxlength="1000" placeholder="لا تكتب أسماء أشخاص أو ما يدل عليك"></textarea></div>
+  </section>`;
+  $("f").innerHTML=html;
+  REQ=[...Q.filter(q=>q.required).map(q=>q.name),"nps","dep"];
+  $("fq").textContent=n;$("fa").textContent=axes.length+1;
+  $("loading").remove();$("sendbox").hidden=false;prog();
+}
+const val=name=>{if(name==="dep")return $("dep").value||null;const el=$("f").querySelector(`input[name="${name}"]:checked`);return el?el.value:null};
+const ALL=()=>[...Q.map(q=>q.name),"nps","dep"];
+function prog(){const all=ALL(),d=all.filter(x=>val(x)!==null).length;$("cnt").textContent=`${d} من ${all.length}`;$("fill").style.width=(all.length?d/all.length*100:0)+"%"}
+$("f").addEventListener("change",e=>{const w=e.target.closest(".q");if(w)w.classList.remove("bad");prog()});
+
+$("go").addEventListener("click",async()=>{
+  const msg=$("msg");let first=null;
+  for(const r of REQ)if(val(r)===null){const w=$("w"+r);w.classList.add("bad");first=first||w}
+  if(first){msg.textContent="يرجى الإجابة على الأسئلة المطلوبة.";first.scrollIntoView({behavior:"smooth",block:"center"});return}
+  const answers={};for(const q of Q){const v=val(q.name);if(v!==null)answers[String(q.id)]=v==="NA"?"NA":Number(v)}
+  $("go").disabled=true;msg.textContent="جارٍ الإرسال…";
+  try{
+    const r=await rpc("submit_response",{p_directorate:Number(val("dep")),p_answers:answers,p_recommend:Number(val("nps")),p_strength:$("st").value,p_improve:$("im").value});
+    if(r.ok){try{localStorage.setItem(DONE_KEY,"1")}catch(e){}show("done");return}
+    const t=await r.text();
+    msg.textContent=t.includes("closed")?"الاستبانة مغلقة حاليًا.":"لم يتم الإرسال، راجع إجاباتك وحاول مرة أخرى.";
+  }catch(e){msg.textContent="تعذّر الإرسال، تحقق من الاتصال وحاول مرة أخرى."}
+  $("go").disabled=false;
+});
+init();
+}
+</script>
+</body>
+</html>

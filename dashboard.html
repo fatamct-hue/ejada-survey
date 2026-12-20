@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة نتائج استبانة بيئة العمل</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#0f446c;--cyan:#5ec7df;--bg:light-dark(#eef6f9,#08243b);--card:light-dark(#fff,#0f3a5c);--ink:light-dark(#0b2d48,#eaf6fa);--mute:light-dark(#4f6b80,#a6c4d4);--line:light-dark(#d6e7ee,#24557a);--good:#2e9e6b;--mid:#e3a83b;--bad:#e2574c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.25}
+button,input{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn{background:var(--navy);color:#fff;border:2px solid var(--cyan);border-radius:10px;padding:0 18px;min-height:44px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border-color:var(--line)}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+
+#login{min-height:100vh;display:grid;place-items:center;background:var(--navy);color:#fff;padding:20px}
+#login form{width:min(420px,100%);border:2px solid var(--cyan);border-radius:18px;padding:30px}
+#login h1{font-size:26px}
+#login p{color:#cfe6ef;margin:8px 0 18px}
+#login input{width:100%;font-size:16px;padding:12px;border-radius:10px;border:0;margin-bottom:12px}
+#lerr{color:#ffb4ad;min-height:24px;margin:8px 0 0}
+
+#app{display:none}
+.top{background:var(--navy);color:#fff;padding:22px 0 28px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(24px,3.6vw,36px)}
+.top p{margin:4px 0 0;color:#cfe6ef;font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools .btn{border-color:var(--cyan)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:600;background:rgba(255,255,255,.12)}
+.pill::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,#8aa)}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:-18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi span{display:block;color:var(--mute);font-size:13px}
+.kpi b{display:block;font-size:32px;line-height:1.2;font-weight:700}
+.kpi small{color:var(--mute);font-size:12px}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{font-size:18px;margin-bottom:12px}
+.card .sub{color:var(--mute);font-size:13px;margin:-8px 0 12px}
+.full{grid-column:1/-1}
+.hr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 52px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.hr:last-child{border:0}
+.tr{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.tr div{height:100%;border-radius:6px}
+.hr b{text-align:left;font-variant-numeric:tabular-nums}
+.hr .lab{font-size:14px}
+.empty{color:var(--mute);padding:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:start}
+td.h{font-weight:700;color:#0b2d48;border-radius:6px}
+td.na{color:var(--mute);font-size:12px}
+.dist{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line)}
+.dist i{display:block;height:100%}
+.qrow{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.4fr) 50px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+@media(max-width:600px){.qrow{grid-template-columns:minmax(0,1fr) 50px}.qrow .dist{grid-column:1/-1;order:3}}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:middle}
+.trend{display:flex;align-items:end;gap:4px;height:140px;padding-top:10px}
+.trend div{flex:1;background:var(--cyan);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.trend div span{position:absolute;top:-18px;inset-inline:0;text-align:center;font-size:11px;color:var(--mute)}
+.tl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
+.cmts{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}
+.cmts li{padding:10px 12px;background:var(--bg);border-radius:10px;margin-bottom:8px;font-size:14px}
+.share{display:grid;gap:10px}
+.share code{display:block;background:var(--bg);padding:10px;border-radius:8px;overflow-wrap:anywhere;font-size:14px}
+.share textarea{width:100%;min-height:110px;font:inherit;font-size:14px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.foot{color:var(--mute);font-size:12px;padding:24px 0 40px}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form id="lf">
+    <h1>لوحة نتائج الاستبانة</h1>
+    <p>فريق الإجادة المؤسسية. أدخل رمز الدخول للمتابعة.</p>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="رمز الدخول" aria-label="رمز الدخول">
+    <button class="btn" type="submit">دخول</button>
+    <p id="lerr" role="alert"></p>
+  </form>
+</section>
+
+<div id="app">
+  <header class="top"><div class="wrap">
+    <div><h1>نتائج استبانة بيئة العمل</h1><p id="upd">—</p></div>
+    <div class="tools">
+      <span class="pill" id="status">—</span>
+      <button class="btn" id="toggle" type="button">—</button>
+      <button class="btn" id="refresh" type="button">تحديث</button>
+      <button class="btn" id="out" type="button">خروج</button>
+    </div>
+  </div></header>
+
+  <main class="wrap">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid">
+      <div class="card"><h2>متوسط المحاور</h2><p class="sub">من 5، ونسبة الإجابات الإيجابية (4 و5)</p><div id="axes"></div></div>
+      <div class="card"><h2>المشاركة حسب المديرية</h2><p class="sub">عدد الردود، الأعلى أولًا</p><div id="part" style="max-height:440px;overflow:auto"></div></div>
+      <div class="card full"><h2>خريطة المحاور حسب المديرية</h2><p class="sub">تظهر النتائج فقط للمديريات التي وصل عدد المشاركين فيها 5 أو أكثر، حفاظًا على السرية</p><div class="scroll" id="heat"></div></div>
+      <div class="card full"><h2>نتائج العبارات</h2>
+        <div class="legend"><span><i style="background:#c0392b"></i>1</span><span><i style="background:#e67e5a"></i>2</span><span><i style="background:#c9d3d9"></i>3</span><span><i style="background:#7fd0e3"></i>4</span><span><i style="background:#0f446c"></i>5</span></div>
+        <div id="qs"></div></div>
+      <div class="card"><h2>الردود اليومية</h2><div id="trend"></div></div>
+      <div class="card"><h2>مؤشر الانتماء (eNPS)</h2><p class="sub">نسبة المروّجين (9–10) ناقص نسبة غير الراضين (0–6)</p><div id="enps"></div></div>
+      <div class="card"><h2>أبرز ما يميز بيئة العمل</h2><ul class="cmts" id="st"></ul></div>
+      <div class="card"><h2>مقترحات التحسين</h2><ul class="cmts" id="im"></ul></div>
+      <div class="card full"><h2>نشر الاستبانة</h2>
+        <div class="share">
+          <code id="link"></code>
+          <textarea id="wa" aria-label="نص رسالة النشر"></textarea>
+          <div class="row"><button class="btn" id="cl" type="button">نسخ الرابط</button><button class="btn ghost" id="cm" type="button">نسخ نص الرسالة</button><a class="btn ghost" id="wab" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">فتح في واتساب</a><span id="cmsg" role="status"></span></div>
+        </div></div>
+    </div>
+    <p class="foot">تتحدث اللوحة تلقائيًا كل 30 ثانية. لا تُخزَّن أي بيانات تعريفية للمشاركين، ويُسجَّل تاريخ اليوم فقط دون الوقت.</p>
+  </main>
+</div>
+
+<script>
+{
+const SB="https://dkcclqcwaagkoprwzwfk.supabase.co",KEY="sb_publishable_B4gDM4D0syIGTi7MNimkbw_4hnl46md";
+const rpc=(fn,body)=>fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col=v=>v==null?"var(--line)":v>=4?"var(--good)":v>=3?"var(--mid)":"var(--bad)";
+const heatBg=v=>v==null?"transparent":v>=4?"#9fe0c1":v>=3.5?"#cdeccf":v>=3?"#f6e2a8":v>=2.5?"#f6c6a3":"#f2a39b";
+const fmt=v=>v==null?"—":Number(v).toFixed(2);
+let PW=null,D=null,timer=null;
+try{PW=sessionStorage.getItem("ejada_pw")}catch(e){}
+
+async function load(){
+  const r=await rpc("get_dashboard",{p_pass:PW});
+  if(!r.ok){const t=await r.text();throw new Error(t.includes("unauthorized")?"auth":"net")}
+  D=await r.json();render();
+}
+async function login(pw){
+  PW=pw;$("lerr").textContent="جارٍ التحقق…";
+  try{await load();try{sessionStorage.setItem("ejada_pw",pw)}catch(e){}
+    $("login").style.display="none";$("app").style.display="block";
+    clearInterval(timer);timer=setInterval(()=>load().catch(()=>{}),30000);
+  }catch(e){$("lerr").textContent=e.message==="auth"?"رمز الدخول غير صحيح.":"تعذّر الاتصال، حاول مرة أخرى.";PW=null}
+}
+$("lf").addEventListener("submit",e=>{e.preventDefault();login($("pw").value)});
+$("out").addEventListener("click",()=>{try{sessionStorage.removeItem("ejada_pw")}catch(e){}location.reload()});
+$("refresh").addEventListener("click",()=>load().catch(()=>{}));
+$("toggle").addEventListener("click",async()=>{
+  const want=!D.open;
+  if(!confirmBox(want))return;
+  const r=await rpc("set_survey_open",{p_pass:PW,p_open:want});if(r.ok)load();
+});
+let armed=0;
+function confirmBox(want){ // two-click confirmation (no dialogs in some browsers)
+  if(Date.now()-armed<4000){armed=0;return true}
+  armed=Date.now();$("toggle").textContent=want?"اضغط مرة أخرى لفتح الاستبانة":"اضغط مرة أخرى لإغلاق الاستبانة";
+  setTimeout(()=>{if(armed&&D)setToggle()},4000);return false;
+}
+function setToggle(){$("toggle").textContent=D.open?"إغلاق الاستبانة":"فتح الاستبانة";const s=$("status");s.textContent=D.open?"تستقبل الردود":"مغلقة";s.style.setProperty("--c",D.open?"#5be3a0":"#ff8a80")}
+
+function render(){
+  const k=D.k,enough=D.total>=k;
+  $("upd").textContent="آخر تحديث: "+new Date(D.generated_at).toLocaleTimeString("ar-OM",{hour:"2-digit",minute:"2-digit"});
+  setToggle();
+  const dirs=(D.directorates||[]);
+  const active=dirs.filter(d=>d.n>0).length;
+  const e=D.enps;
+  $("kpis").innerHTML=[
+    ["إجمالي الردود",D.total,`اليوم: ${D.today}`],
+    ["المديريات المشاركة",`${active}/${dirs.length}`,"مديرية لديها رد واحد على الأقل"],
+    ["المتوسط العام",enough?fmt(D.overall):"—","من 5"],
+    ["الإجابات الإيجابية",enough&&D.overall_fav!=null?D.overall_fav+"%":"—","موافق أو موافق بشدة"],
+    ["eNPS",e?(e.score>0?"+":"")+e.score:"—","من −100 إلى +100"]
+  ].map(([a,b,c])=>`<div class="kpi"><span>${a}</span><b>${esc(b)}</b><small>${esc(c)}</small></div>`).join("");
+
+  const gate=`<p class="empty">تظهر النتائج بعد وصول ${k} ردود على الأقل.</p>`;
+  $("axes").innerHTML=enough?(D.axes||[]).map(a=>`<div class="hr"><span class="lab">${esc(a.name)} <small style="color:var(--mute)">${a.fav??"—"}% إيجابي</small></span><div class="tr"><div style="width:${(a.avg||0)/5*100}%;background:${col(a.avg)}"></div></div><b>${fmt(a.avg)}</b></div>`).join(""):gate;
+
+  const mx=Math.max(1,...dirs.map(d=>d.n));
+  $("part").innerHTML=[...dirs].sort((a,b)=>b.n-a.n).map(d=>`<div class="hr"><span class="lab">${esc(d.name.replace("المديرية العامة للإسكان والتخطيط العمراني ب","مديرية "))}</span><div class="tr"><div style="width:${d.n/mx*100}%;background:${d.n>=k?"var(--cyan)":"#9db7c4"}"></div></div><b>${d.n}</b></div>`).join("");
+
+  const ax=D.axes||[];
+  $("heat").innerHTML=`<table><thead><tr><th>المديرية</th><th>ن</th>${ax.map(a=>`<th>${esc(a.name)}</th>`).join("")}<th>العام</th></tr></thead><tbody>${
+    [...dirs].sort((a,b)=>(b.avg??-1)-(a.avg??-1)).map(d=>`<tr><td>${esc(d.name)}</td><td>${d.n}</td>${
+      d.avg==null?`<td class="na" colspan="${ax.length+1}">أقل من ${k} مشاركين</td>`:
+      ax.map(a=>{const v=d.axes?.[a.id];return `<td class="h" style="background:${heatBg(v)}">${fmt(v)}</td>`}).join("")+`<td class="h" style="background:${heatBg(d.avg)}">${fmt(d.avg)}</td>`
+    }</tr>`).join("")}</tbody></table>`;
+
+  const C=["#c0392b","#e67e5a","#c9d3d9","#7fd0e3","#0f446c"];
+  $("qs").innerHTML=enough?ax.map(a=>{
+    const list=(D.questions||[]).filter(q=>q.axis_id===a.id);
+    return `<h3 style="font-size:15px;margin:16px 0 4px;color:var(--mute)">${esc(a.name)}</h3>`+list.map(q=>{
+      const t=q.dist.reduce((x,y)=>x+y,0)||1;
+      return `<div class="qrow"><span>${esc(q.text)}</span><div class="dist" title="${q.answered} إجابة">${q.dist.map((n,i)=>`<i style="width:${n/t*100}%;background:${C[i]}"></i>`).join("")}</div><b style="color:${col(q.avg)};text-align:left">${fmt(q.avg)}</b></div>`}).join("")
+  }).join(""):gate;
+
+  const tr=D.trend||[];const tm=Math.max(1,...tr.map(x=>x.n));
+  $("trend").innerHTML=tr.length?`<div class="trend">${tr.slice(-30).map(x=>`<div style="height:${x.n/tm*100}%" title="${esc(x.d)}"><span>${x.n}</span></div>`).join("")}</div><div class="tl"><span>${esc(tr.slice(-30)[0].d)}</span><span>${esc(tr[tr.length-1].d)}</span></div>`:`<p class="empty">لا توجد ردود بعد.</p>`;
+
+  $("enps").innerHTML=e?`<div style="font-size:44px;font-weight:700;color:${e.score>=0?"var(--good)":"var(--bad)"}">${e.score>0?"+":""}${e.score}</div>
+    <div class="dist" style="height:22px;margin:10px 0"><i style="width:${e.detractors}%;background:var(--bad)"></i><i style="width:${e.passives}%;background:#c9d3d9"></i><i style="width:${e.promoters}%;background:var(--good)"></i></div>
+    <div class="legend"><span><i style="background:var(--bad)"></i>غير راضين ${e.detractors}%</span><span><i style="background:#c9d3d9"></i>محايدون ${e.passives}%</span><span><i style="background:var(--good)"></i>مروّجون ${e.promoters}%</span></div>`:gate;
+
+  const li=a=>a&&a.length?a.map(t=>`<li>${esc(t)}</li>`).join(""):`<li style="background:none;color:var(--mute)">${enough?"لا توجد تعليقات بعد.":"تظهر بعد وصول "+k+" ردود."}</li>`;
+  $("st").innerHTML=li(D.strengths);$("im").innerHTML=li(D.improvements);
+}
+
+// share box
+const url=new URL("./",location.href).href;
+$("link").textContent=url;
+const msgText=`زملائي الأعزاء،\nيسعدنا مشاركتكم في استبانة بيئة العمل التي يشرف عليها فريق الإجادة المؤسسية في وزارة الإسكان والتخطيط العمراني.\nالاستبانة لا تطلب اسمك ولا أي بيانات تعريفية، وتستغرق 5 إلى 7 دقائق تقريبًا:\n${url}\nشاكرين تعاونكم.`;
+$("wa").value=msgText;
+const setWa=()=>$("wab").href="https://wa.me/?text="+encodeURIComponent($("wa").value);
+setWa();$("wa").addEventListener("input",setWa);
+const copy=async t=>{try{await navigator.clipboard.writeText(t);$("cmsg").textContent="تم النسخ."}catch(e){$("cmsg").textContent="تعذّر النسخ، انسخ يدويًا."}};
+$("cl").addEventListener("click",()=>copy(url));
+$("cm").addEventListener("click",()=>copy($("wa").value));
+
+if(PW)login(PW);
+}
+</script>
+</body>
+</html>
